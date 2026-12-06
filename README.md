@@ -7,7 +7,7 @@ indicadores estatísticos, avalia a qualidade dos dados, permite tratamentos aut
 rastreáveis e exporta a base tratada com um relatório de diagnóstico. Atua nas etapas que
 antecedem dashboards, análises de negócio e modelos de Machine Learning.
 
-> **Status:** em desenvolvimento · versão 0.1.0 (v0.1 Importação concluída).
+> **Status:** em desenvolvimento · versão 0.1.1 (v0.1 Importação concluída).
 > Acompanhe o progresso em [`docs/roteiro.md`](docs/roteiro.md).
 
 ![Dashboard do AlexWeb Data Quality](docs/img/dashboard.png)
@@ -43,7 +43,7 @@ antecedem dashboards, análises de negócio e modelos de Machine Learning.
 
 ## Tecnologias
 
-Python 3.12 · pandas · OpenPyXL · Streamlit · Pytest · Ruff. As demais bibliotecas
+Python 3.12 · pandas · python-calamine · Streamlit · Pytest · Ruff. As demais bibliotecas
 científicas (NumPy, SciPy, Plotly) são incorporadas à medida que cada versão as utiliza.
 
 ## Executar localmente

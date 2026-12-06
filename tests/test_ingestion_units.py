@@ -2,6 +2,7 @@
 
 import datetime as dt
 import io
+import time
 import zipfile
 
 import pandas as pd
@@ -122,6 +123,7 @@ def test_apply_missing_tokens_nao_altera_a_base_original():
     [
         (None, None),
         ("007", "007"),
+        ("", None),
         (True, "TRUE"),
         (False, "FALSE"),
         (42, "42"),
@@ -209,10 +211,68 @@ def test_zip_bomb_e_recusado_antes_de_abrir():
     assert error.value.code == "xlsx_descompactado_grande"
 
 
-def test_xml_e_interpretado_com_defusedxml():
-    from openpyxl import xml
+def _xlsx_com_planilha(sheet_xml: str) -> bytes:
+    """Gera um .xlsx válido e substitui o XML da primeira aba pelo conteúdo informado."""
+    original = io.BytesIO(_xlsx([["a"], ["x"]]))
+    output = io.BytesIO()
+    with zipfile.ZipFile(original) as source, zipfile.ZipFile(output, "w") as target:
+        for item in source.infolist():
+            content = source.read(item.filename)
+            if item.filename == "xl/worksheets/sheet1.xml":
+                content = sheet_xml.encode()
+            target.writestr(item, content)
+    return output.getvalue()
 
-    assert xml.DEFUSEDXML is True
+
+_NS = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+
+
+def _planilha_com_dtd(dtd: str, entity: str) -> str:
+    return (
+        f'<?xml version="1.0"?><!DOCTYPE w [{dtd}]><worksheet {_NS}><sheetData>'
+        '<row r="1"><c r="A1" t="inlineStr"><is><t>a</t></is></c></row>'
+        f'<row r="2"><c r="A2" t="inlineStr"><is><t>&{entity};</t></is></c></row>'
+        "</sheetData></worksheet>"
+    )
+
+
+def test_billion_laughs_e_recusado_sem_expandir_entidades():
+    """Entidades aninhadas que se expandiriam para ~3 GB de texto."""
+    dtd = '<!ENTITY lol "lol">' + "".join(
+        f'<!ENTITY lol{i} "{("&lol;" if i == 1 else f"&lol{i - 1};") * 10}">' for i in range(1, 10)
+    )
+    data = _xlsx_com_planilha(_planilha_com_dtd(dtd, "lol9"))
+    started = time.perf_counter()
+    with pytest.raises(IngestionError):
+        load_file("a.xlsx", data)
+    assert time.perf_counter() - started < 2
+
+
+def test_xxe_nao_le_arquivos_do_servidor():
+    """Entidade externa que tentaria incluir um arquivo do sistema."""
+    dtd = '<!ENTITY xxe SYSTEM "file:///etc/passwd">'
+    data = _xlsx_com_planilha(_planilha_com_dtd(dtd, "xxe"))
+    try:
+        result = load_file("a.xlsx", data)
+    except IngestionError:
+        return
+    assert "root:" not in result.data.to_string()
+
+
+def test_celulas_mescladas_geram_aviso():
+    from openpyxl import Workbook
+
+    workbook = Workbook()
+    sheet = workbook.active
+    sheet.append(["regiao", "valor"])
+    sheet.append(["Sul", 1])
+    sheet.append([None, 2])
+    sheet.merge_cells("A2:A3")
+    buffer = io.BytesIO()
+    workbook.save(buffer)
+    result = load_file("a.xlsx", buffer.getvalue())
+    assert "celulas_mescladas" in {n.code for n in result.notices}
+    assert result.data["regiao"].isna().tolist() == [False, True]
 
 
 def test_opcoes_do_usuario_prevalecem_sobre_a_deteccao():

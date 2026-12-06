@@ -9,7 +9,7 @@ com foco em rigor estatístico e boa apresentação visual.
 ## Decisão
 - **Python 3.12**, ambiente `venv` + `pip`, configuração em `pyproject.toml`.
 - **Streamlit** como interface: maior velocidade de desenvolvimento e hospedagem gratuita.
-- Bibliotecas científicas (pandas, NumPy, SciPy, Plotly, OpenPyXL) entram **na versão em
+- Bibliotecas científicas (pandas, NumPy, SciPy, Plotly, python-calamine, OpenPyXL) entram **na versão em
   que forem necessárias**, nunca antecipadamente.
 - **Scikit-learn e Statsmodels ficam fora** da v1.0: nenhuma funcionalidade aprovada depende deles.
 - **Pytest** para testes e **Ruff** para padronização de código.

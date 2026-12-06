@@ -3,6 +3,18 @@
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o
 projeto adota o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.1.1] — Leitura rápida de Excel
+
+### Alterado
+- Arquivos .xlsx passam a ser lidos com o `python-calamine`: a importação de 200 mil
+  registros caiu de ~51 s para ~4 s (decisão 0005).
+- `defusedxml` removido: o novo leitor não processa definições de entidades XML.
+- `openpyxl` passa a ser dependência apenas de desenvolvimento (geração de arquivos de teste).
+
+### Adicionado
+- Aviso quando a aba do Excel contém células mescladas.
+- Testes de segurança com ataques XXE e "billion laughs" em arquivos .xlsx.
+
 ## [0.1.0] — v0.1 Importação
 
 ### Adicionado

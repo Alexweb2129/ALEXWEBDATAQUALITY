@@ -15,11 +15,11 @@
    número de campos mais frequente), com desempate favorável ao ponto e vírgula.
 4. **Registros irregulares são preservados**, nunca descartados, e sempre sinalizados.
 5. **Excel lido com openpyxl em modo somente leitura**, com inspeção prévia do ZIP
-   (macros e zip bomb) e XML protegido por `defusedxml`.
+   (macros e zip bomb) e XML protegido por `defusedxml`. *Substituído pela decisão 0005
+   (python-calamine) na v0.1.1.*
 
 ## Consequências
 
-- A leitura de Excel grande é lenta (~51 s para 200 mil registros). Alternativa avaliada:
-  `python-calamine`, leitor em Rust várias vezes mais rápido; depende de aprovação para
-  ser incorporado.
+- A leitura de Excel grande era lenta (~51 s para 200 mil registros), o que motivou a
+  decisão 0005.
 - Toda análise posterior parte de uma base de texto com `pd.NA` nos ausentes.

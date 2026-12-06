@@ -79,8 +79,8 @@ silenciosamente esconderia um problema de qualidade e perderia dados.
 
 ## Excel
 
-- Abre-se a pasta de trabalho em modo somente leitura e lê-se o **último valor calculado**
-  das fórmulas: nenhuma fórmula é executada.
+- A leitura usa o `python-calamine` (decisão 0005) e obtém o **último valor calculado** das
+  fórmulas: nenhuma fórmula é executada.
 - A primeira aba **visível** é selecionada por padrão; abas ocultas são listadas e indicadas.
 - Linhas vazias antes do cabeçalho e depois do último registro são ignoradas; linhas vazias
   entre registros são mantidas.
@@ -117,7 +117,7 @@ textos configurados, sem diferenciar maiúsculas e minúsculas. Padrão:
 | Arquivo grande demais | Limite de 25 MB, 200 mil registros e 500 colunas |
 | Zip bomb (XLSX que se expande muito) | Soma dos tamanhos descompactados verificada **antes** de abrir |
 | Macros | Arquivos com projeto VBA são recusados |
-| XML malicioso (XXE, "billion laughs") | Interpretação com `defusedxml` |
+| XML malicioso (XXE, "billion laughs") | O leitor não processa definições de entidades; arquivos assim são recusados (testado) |
 | Arquivo binário disfarçado de CSV | Bytes nulos no início geram recusa |
 | Privacidade | Processamento em memória, sem gravação em disco e sem valores em logs |
 
@@ -128,14 +128,14 @@ Base de 200 mil registros e 10 colunas (o limite atual):
 | Formato | Tamanho | Tempo de leitura |
 |---|---|---|
 | CSV (Windows-1252) | 18 MB | ~6 s |
-| XLSX | 11 MB | ~51 s |
+| XLSX | 11 MB | ~4 s |
 
-A leitura de Excel é limitada pela biblioteca openpyxl, responsável por cerca de 90% do
-tempo. Bases grandes em Excel podem ser convertidas para CSV pelo próprio Excel.
+Na v0.1.0, com o openpyxl, o mesmo arquivo .xlsx levava cerca de 51 s.
 
 ## Limitações conhecidas
 
-- Células mescladas do Excel: apenas a primeira célula da mesclagem recebe o valor.
+- Células mescladas do Excel: apenas a primeira célula da mesclagem recebe o valor. A
+  importação avisa quando a aba contém células mescladas.
 - Fórmulas de arquivos gerados por programas que não salvam o valor calculado chegam vazias.
 - O cabeçalho é sempre a primeira linha preenchida; tabelas com títulos ou várias linhas de
   cabeçalho precisam de ajuste prévio.

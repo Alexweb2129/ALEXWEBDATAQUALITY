@@ -136,7 +136,8 @@ def load_file(
             )
         sheets = excel_reader.list_sheets(data, limits)
         sheet = options.sheet or next((s.name for s in sheets if not s.hidden), sheets[0].name)
-        raw_header, body = excel_reader.read_sheet(data, sheet, limits)
+        raw_header, body, read_notices = excel_reader.read_sheet(data, sheet, limits)
+        notices.extend(read_notices)
         result_kwargs = {"sheet": sheet, "sheets": sheets}
 
     names, header_notices = normalize_headers(raw_header)
