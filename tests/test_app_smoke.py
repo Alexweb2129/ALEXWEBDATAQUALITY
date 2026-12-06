@@ -32,6 +32,11 @@ def test_app_starts_on_dashboard():
 @pytest.mark.parametrize("key", _page_keys())
 def test_every_page_renders(key):
     app = AppTest.from_file(str(MAIN), default_timeout=30).run()
-    app.switch_page(f"pages/{key}.py").run()
+    app.switch_page(f"views/{key}.py").run()
     assert not app.exception
     assert app.title, f"A página {key!r} não exibiu título"
+
+
+def test_pasta_pages_reservada_nao_e_usada():
+    """Uma pasta app/pages ativaria a navegação antiga do Streamlit no primeiro acesso."""
+    assert not (APP_DIR / "pages").exists()

@@ -1,0 +1,5 @@
+id;observacao;valor
+1;"Contém ; ponto e vírgula";10
+2;"Texto com
+quebra de linha";20
+3;"Aspas ""duplas"" internas";30

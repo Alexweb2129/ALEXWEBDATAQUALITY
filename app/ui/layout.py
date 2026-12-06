@@ -6,6 +6,7 @@ import streamlit as st
 
 from alexweb_core import __version__
 from ui.registry import ROADMAP, PageSpec
+from ui.state import get_dataset
 
 ASSETS_DIR = Path(__file__).resolve().parents[1] / "assets"
 
@@ -36,8 +37,17 @@ def sidebar_brand() -> None:
 
 
 def sidebar_footer() -> None:
-    """Exibe a versão da aplicação no fim do menu lateral."""
+    """Exibe a base ativa e a versão da aplicação no fim do menu lateral."""
+    dataset = get_dataset()
     with st.sidebar:
+        if dataset is not None:
+            rows = f"{dataset.n_rows:,}".replace(",", ".")
+            st.caption(
+                f":material/dataset: **{dataset.file_name}**  \n"
+                f"{rows} registros · {dataset.n_columns} colunas"
+            )
+        else:
+            st.caption(":material/dataset: Nenhuma base carregada")
         st.caption(f"Versão {__version__} · em desenvolvimento")
 
 

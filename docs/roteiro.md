@@ -15,7 +15,7 @@ arquitetura e de fumaça, integração contínua, documentação inicial.
 - A aplicação abre localmente com tema escuro e menu de 11 itens.
 - O teste de arquitetura existe e falha quando o núcleo importa o Streamlit.
 
-### v0.1 — Importação
+### v0.1 — Importação ✅
 CSV e XLSX, detecção de codificação e separador, seleção de aba, tokens de ausência,
 limites de tamanho, prévia e mensagens de erro.
 - Todos os arquivos do conjunto de casos difíceis (latin-1 com `;`, UTF-8 com BOM,
@@ -91,5 +91,6 @@ desempenho, documentação final e publicação gratuita.
 | Correlação | Exclusão par a par, n por par; "indefinida" para n < 3 ou coluna constante |
 | Datas | Dia primeiro (padrão brasileiro); datas ambíguas geram pergunta |
 
+Metodologias detalhadas ficam em `docs/metodologia/` (importação: `importacao.md`).
 A metodologia completa do Data Quality Score será documentada em `docs/metodologia/dqs.md`
 na versão v0.4.

@@ -193,7 +193,7 @@ ROADMAP: tuple[Milestone, ...] = (
     Milestone(
         "v0.0", "Fundação", "Estrutura do projeto, tema, navegação e testes de arquitetura.", True
     ),
-    Milestone("v0.1", "Importação", "CSV e Excel, codificação, separador, abas e validação."),
+    Milestone("v0.1", "Importação", "CSV e Excel, codificação, separador, abas e validação.", True),
     Milestone(
         "v0.2", "Esquema", "Tipos de dados com formatos brasileiros e classificação estatística."
     ),

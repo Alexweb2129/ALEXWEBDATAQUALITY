@@ -3,6 +3,29 @@
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o
 projeto adota o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.1.0] — v0.1 Importação
+
+### Adicionado
+- Importação de CSV (.csv, .txt, .tsv) e Excel (.xlsx), com todas as células lidas como
+  texto para preservar zeros à esquerda e formatos brasileiros.
+- Detecção determinística de codificação (BOM, UTF-8, Windows-1252, ISO-8859-1) e de
+  separador (estabilidade da estrutura), com correção pelo usuário.
+- Seleção de aba do Excel, com indicação de abas ocultas.
+- Textos de valor ausente configuráveis e contagem por motivo.
+- Nomes de colunas únicos, com aviso sobre cada alteração.
+- Registros com quantidade irregular de campos preservados e sinalizados.
+- Segurança: limites de tamanho, linhas e colunas; recusa de macros, de .xls antigo e de
+  arquivos binários; proteção contra zip bomb e XML malicioso.
+- Página de Importação com prévia, colunas, valores ausentes e confirmação da base ativa.
+- Indicação da base ativa no menu lateral.
+- 20 arquivos de teste com resultados esperados documentados.
+- Documentação: metodologia da importação e decisão 0004.
+
+### Corrigido
+- A pasta de páginas foi renomeada de `app/pages` para `app/views`. O nome `pages` é
+  reservado pelo Streamlit e fazia o menu lateral perder a formatação quando o primeiro
+  acesso ao servidor era um link direto para uma página interna.
+
 ## [0.0.1] — v0.0 Fundação
 
 ### Adicionado

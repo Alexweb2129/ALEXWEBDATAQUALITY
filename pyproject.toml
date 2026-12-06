@@ -12,11 +12,15 @@ authors = [{ name = "AlexWeb" }]
 dynamic = ["version"]
 # O núcleo analítico (alexweb_core) não pode depender da interface.
 # As dependências do núcleo entram aqui conforme cada versão precisar delas.
-dependencies = []
+dependencies = [
+    "pandas>=2.2",
+    "openpyxl>=3.1",
+    "defusedxml>=0.7",  # protege a leitura do XML dos arquivos .xlsx (usado pelo openpyxl)
+]
 
 [project.optional-dependencies]
 # Interface web (Streamlit). Nunca importada pelo núcleo.
-app = ["streamlit>=1.45,<2"]
+app = ["streamlit>=1.50,<2"]
 # Ferramentas de desenvolvimento.
 dev = ["pytest>=8", "ruff>=0.6"]
 

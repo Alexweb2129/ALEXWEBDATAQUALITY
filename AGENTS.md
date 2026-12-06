@@ -21,7 +21,8 @@ importam mais do que a quantidade de funcionalidades.
    **Nenhum cálculo estatístico ou regra de qualidade fica na interface.**
 3. O núcleo devolve objetos Python simples (dataclasses, DataFrames, dicionários),
    serializáveis, para uso em notebooks, testes e uma API futura.
-4. Cada página fica em `app/pages/<chave>.py` e é registrada em `app/ui/registry.py`.
+4. Cada página fica em `app/views/<chave>.py` e é registrada em `app/ui/registry.py`.
+   Não use o nome `pages/` para a pasta: o Streamlit o reserva para outro modo de navegação.
 5. Monólito modular. Não introduzir microsserviços, bancos de dados, filas ou
    autenticação sem decisão registrada em `docs/decisoes/`.
 
