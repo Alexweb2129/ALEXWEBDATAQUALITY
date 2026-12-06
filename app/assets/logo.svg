@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="232" height="32" viewBox="0 0 232 32">
+  <rect x="0" y="4" width="24" height="24" rx="5" fill="#FFC727"/>
+  <path d="M6.5 16.5l4 4 7-8" fill="none" stroke="#0B0B0C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="34" y="22" font-family="Inter, 'Source Sans Pro', 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700" fill="#F2F2F2">AlexWeb <tspan fill="#FFC727">Data Quality</tspan></text>
+</svg>

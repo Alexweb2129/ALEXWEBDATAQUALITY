@@ -1,0 +1,64 @@
+# Arquitetura
+
+## Visão geral
+
+Monólito modular em Python, com duas camadas:
+
+```
+┌───────────────────────────────────────────────┐
+│ app/  — Interface Streamlit                    │
+│   coleta entradas · chama o núcleo · exibe     │
+└───────────────────────┬───────────────────────┘
+                        │ chamadas de função
+┌───────────────────────▼───────────────────────┐
+│ src/alexweb_core/  — Núcleo analítico          │
+│   cálculos determinísticos · sem interface     │
+└───────────────────────────────────────────────┘
+```
+
+A separação permite reutilizar o núcleo em notebooks, relatórios automatizados, numa API
+futura e em outros produtos da AlexWeb, e trocar a interface sem reescrever os cálculos.
+A regra é verificada automaticamente por `tests/test_architecture.py`.
+
+## Estrutura do repositório
+
+```
+├── AGENTS.md · CLAUDE.md        regras para assistentes de IA
+├── README.md · CHANGELOG.md · LICENSE · pyproject.toml
+├── .streamlit/config.toml       tema e limites da aplicação
+├── .github/workflows/ci.yml     integração contínua
+├── src/alexweb_core/            núcleo analítico
+├── app/
+│   ├── main.py                  ponto de entrada e navegação
+│   ├── pages/                   uma página por arquivo
+│   ├── ui/                      registro de páginas e componentes visuais
+│   └── assets/                  logotipo e ícone
+├── tests/                       testes automatizados
+└── docs/                        documentação e decisões
+```
+
+## Módulos previstos do núcleo
+
+Criados à medida que cada versão precisar deles (ver `roteiro.md`):
+
+| Módulo | Responsabilidade | Versão |
+|---|---|---|
+| `ingestion` | Leitura de CSV/XLSX, codificação, separador, limites | v0.1 |
+| `schema` | Tipos computacionais, formatos brasileiros, classificação estatística | v0.2 |
+| `stats` | Estatística descritiva, frequências, quantis, forma | v0.3 |
+| `viz` | Construtores de figuras Plotly com o tema AlexWeb | v0.3 |
+| `quality` | Dimensões de qualidade e Data Quality Score | v0.4 |
+| `validation` | Motor e catálogo de regras de validação | v0.5 |
+| `outliers` | IQR, z-score e z-score robusto | v0.6 |
+| `relationships` | Covariância, Pearson e Spearman | v0.6 |
+| `treatment` | Operações de tratamento, histórico e desfazer | v0.7 |
+| `export` · `reporting` | Exportação segura e relatório HTML | v0.8 |
+
+## Princípios de projeto
+
+- **Tratamento rastreável:** o estado da base tratada é *base original + lista de operações*.
+  Desfazer remove a última operação e reaplica as demais. A base original nunca é alterada.
+- **Resultados explícitos:** todo resultado informa o n válido, o método usado e,
+  quando aplicável, por que um cálculo não se aplica.
+- **Privacidade:** processamento em memória, sem armazenamento permanente e sem valores
+  de células em logs.

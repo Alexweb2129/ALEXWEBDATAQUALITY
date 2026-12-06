@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alexweb-data-quality"
+description = "Diagnóstico, exploração estatística, avaliação e tratamento da qualidade de bases de dados tabulares."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+authors = [{ name = "AlexWeb" }]
+dynamic = ["version"]
+# O núcleo analítico (alexweb_core) não pode depender da interface.
+# As dependências do núcleo entram aqui conforme cada versão precisar delas.
+dependencies = []
+
+[project.optional-dependencies]
+# Interface web (Streamlit). Nunca importada pelo núcleo.
+app = ["streamlit>=1.45,<2"]
+# Ferramentas de desenvolvimento.
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.urls]
+Homepage = "https://alexweb.com.br/"
+
+[tool.setuptools.dynamic]
+version = { attr = "alexweb_core.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+# Linhas longas são tratadas pelo formatador; textos da interface podem ultrapassar o limite.
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["alexweb_core", "ui"]

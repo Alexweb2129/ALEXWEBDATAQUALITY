@@ -1,0 +1,35 @@
+# Configuração da aplicação Streamlit (AlexWeb Data Quality).
+# Execute a aplicação a partir da raiz do repositório para que este arquivo seja lido.
+
+[server]
+# Limite de upload em MB (decisão de projeto: arquivos de até 25 MB).
+maxUploadSize = 25
+
+[browser]
+# Privacidade: não enviar estatísticas de uso ao Streamlit.
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+# Identidade visual AlexWeb: preto predominante, cinza-escuro em painéis,
+# branco nos textos, amarelo como destaque e azul como cor complementar.
+base = "dark"
+primaryColor = "#FFC727"
+backgroundColor = "#0B0B0C"
+secondaryBackgroundColor = "#1A1B1F"
+textColor = "#F2F2F2"
+linkColor = "#4C8DF6"
+borderColor = "#2A2C31"
+baseRadius = "medium"
+# Cores semânticas: verde (sucesso), vermelho (erro), laranja (alerta), azul (informação).
+greenColor = "#22C55E"
+redColor = "#EF4444"
+orangeColor = "#F97316"
+blueColor = "#4C8DF6"
+yellowColor = "#FFC727"
+
+[theme.sidebar]
+backgroundColor = "#111214"
+secondaryBackgroundColor = "#1A1B1F"
