@@ -1,0 +1,13 @@
+id_pedido;data_pedido;cliente_cpf;cep_entrega;uf;canal;quantidade;valor_total;desconto;pago;satisfacao;observacao
+1;03/01/2024;012.345.678-90;01310-100;SP;loja;2;1.234,56;10%;sim;bom;cliente pediu entrega no período da manhã
+2;15/01/2024;123.456.789-09;20040-002;RJ;site;1;99,90;0%;não;ótimo;embalagem para presente solicitada pelo cliente
+3;22/01/2024;234.567.890-12;30130-010;MG;site;3;R$ 450,00;5%;sim;regular;retirada na loja combinada por telefone
+4;05/02/2024;345.678.901-23;01310-100;SP;loja;1;89,00;0%;sim;bom;nota fiscal enviada por e-mail ao comprador
+5;14/02/2024;456.789.012-34;40010-000;BA;app;2;2.100,00;12,5%;não;ruim;troca de tamanho solicitada após a entrega
+6;29/02/2024;567.890.123-45;80010-010;PR;app;5;3.499,99;15%;sim;ótimo;compra recorrente com desconto de fidelidade
+7;10/03/2024;678.901.234-56;01310-100;SP;site;1;59,90;0%;sim;bom;entrega agendada para o sábado à tarde
+8;31/02/2024;789.012.345-67;20040-002;RJ;loja;2;180,00;0%;sim;regular;data registrada incorretamente no sistema legado
+9;18/03/2024;890.123.456-78;90010-000;RS;site;4;720,40;8%;não;bom;cliente solicitou cancelamento parcial do pedido
+10;25/03/2024;901.234.567-89;30130-010;MG;app;1;45,00;0%;sim;ótimo;primeira compra realizada pelo aplicativo
+11;02/04/2024;098.765.432-10;01310-100;SP;loja;3;1.050,75;10%;sim;bom;pagamento dividido em duas formas diferentes
+12;09/04/2024;987.654.321-00;40010-000;BA;site;2;310,00;0%;não;regular;endereço de entrega complementado pelo atendente

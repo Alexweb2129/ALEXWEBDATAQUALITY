@@ -34,3 +34,10 @@ DEFAULT_MISSING_TOKENS: tuple[str, ...] = ("NA", "N/A", "null", "None", "nan", "
 Células vazias ou formadas apenas por espaços também são tratadas como ausentes, por padrão.
 Valores sentinela como 0, 999 ou -1 nunca são tratados como ausentes automaticamente.
 """
+
+CONFORMITY_THRESHOLD: float = 0.95
+"""Proporção mínima de valores compatíveis para que um tipo seja sugerido automaticamente.
+
+Abaixo desse limiar a coluna permanece como texto e o usuário pode escolher outro tipo;
+os valores incompatíveis passam a ser apontados como não conformes.
+"""

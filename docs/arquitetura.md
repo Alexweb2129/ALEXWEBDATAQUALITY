@@ -44,7 +44,7 @@ Criados à medida que cada versão precisar deles (ver `roteiro.md`):
 | Módulo | Responsabilidade | Versão |
 |---|---|---|
 | `ingestion` ✅ | Leitura de CSV/XLSX, codificação, separador, limites | v0.1 |
-| `schema` | Tipos computacionais, formatos brasileiros, classificação estatística | v0.2 |
+| `schema` ✅ | Tipos computacionais, formatos brasileiros, classificação estatística | v0.2 |
 | `stats` | Estatística descritiva, frequências, quantis, forma | v0.3 |
 | `viz` | Construtores de figuras Plotly com o tema AlexWeb | v0.3 |
 | `quality` | Dimensões de qualidade e Data Quality Score | v0.4 |

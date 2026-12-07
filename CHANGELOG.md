@@ -3,6 +3,23 @@
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o
 projeto adota o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.2.0] — v0.2 Esquema
+
+### Adicionado
+- Reconhecimento do tipo de cada coluna (texto, inteiro, decimal, data, data e hora,
+  lógico) com limiar de conformidade de 95% e justificativa em português.
+- Formatos brasileiros: `1.234,56`, `R$`, `%`, datas dia/mês/ano, `sim/não`.
+- Proteção de identificadores: zeros à esquerda, códigos de tamanho fixo e padrões de
+  CPF, CNPJ, CEP e e-mail permanecem como texto.
+- Classificação estatística (nominal, ordinal, discreta, contínua, temporal,
+  identificador, binária, texto livre, constante, vazia).
+- Perguntas ao usuário sobre datas (dia/mês × mês/dia) e números (`1.234`) ambíguos.
+- Data Explorer: tabela editável do esquema, ordem de categorias ordinais, alertas,
+  confirmação, restauração da sugestão e prévia da base tipada com filtro de não conformes.
+- Base tipada separada da original, com máscara de valores não conformes.
+- Indicador "Esquema confirmado" no menu lateral.
+- Metodologia (`docs/metodologia/esquema.md`) e decisão 0006.
+
 ## [0.1.1] — Leitura rápida de Excel
 
 ### Alterado

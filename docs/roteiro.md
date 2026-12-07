@@ -24,7 +24,7 @@ limites de tamanho, prévia e mensagens de erro.
 - O usuário consegue corrigir separador, codificação e aba.
 - Arquivos acima do limite são recusados com mensagem clara.
 
-### v0.2 — Esquema
+### v0.2 — Esquema ✅
 Tipos computacionais com formatos brasileiros, classificação estatística (nominal, ordinal,
 discreta, contínua, temporal, identificador, binária, texto livre, constante) e confirmação.
 - CPF e CEP preservam zeros à esquerda e são classificados como identificador.

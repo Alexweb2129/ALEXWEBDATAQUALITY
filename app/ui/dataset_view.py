@@ -71,7 +71,7 @@ def dataset_details(result: ImportResult) -> None:
         st.dataframe(summary, width="stretch", hide_index=True)
         st.caption(
             "Todas as colunas são lidas como texto. O reconhecimento de números, datas e "
-            "identificadores será feito na etapa de esquema (Data Explorer)."
+            "identificadores é feito no Data Explorer, na aba Esquema."
         )
     with missing_tab:
         found = {k: v for k, v in result.missing_by_token.items() if v}

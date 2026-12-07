@@ -7,12 +7,14 @@ indicadores estatísticos, avalia a qualidade dos dados, permite tratamentos aut
 rastreáveis e exporta a base tratada com um relatório de diagnóstico. Atua nas etapas que
 antecedem dashboards, análises de negócio e modelos de Machine Learning.
 
-> **Status:** em desenvolvimento · versão 0.1.1 (v0.1 Importação concluída).
+> **Status:** em desenvolvimento · versão 0.2.0 (v0.2 Esquema concluída).
 > Acompanhe o progresso em [`docs/roteiro.md`](docs/roteiro.md).
 
 ![Dashboard do AlexWeb Data Quality](docs/img/dashboard.png)
 
 ![Importação de dados com detecção de codificação, separador e valores ausentes](docs/img/importacao.png)
+
+![Esquema da base: tipos, natureza estatística, conformidade e justificativas](docs/img/esquema.png)
 
 ## Destaques
 
@@ -66,6 +68,7 @@ ruff check . && ruff format --check .
 
 - [Arquitetura](docs/arquitetura.md)
 - [Metodologia da importação](docs/metodologia/importacao.md)
+- [Metodologia do esquema](docs/metodologia/esquema.md)
 - [Roteiro, critérios de aceite e convenções de cálculo](docs/roteiro.md)
 - [Decisões registradas](docs/decisoes/)
 - [Histórico de versões](CHANGELOG.md)
