@@ -11,6 +11,13 @@ projeto adota o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - Integração contínua: tarefa que simula o servidor de publicação (instala só o
   `requirements.txt` e abre todas as páginas).
 
+### Segurança e apresentação (repositório público)
+- Varredura de segredos e dados pessoais em todo o histórico: nada encontrado.
+- `.gitignore` passa a bloquear `.env`, `secrets.toml` em qualquer pasta, chaves,
+  credenciais e arquivos de dados fora de `tests/fixtures`.
+- README reescrito para apresentação pública; licença esclarece o direito de fork
+  previsto nos Termos do GitHub; decisão 0003 revista.
+
 ## [0.2.0] — v0.2 Esquema
 
 ### Adicionado

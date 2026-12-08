@@ -18,8 +18,18 @@ htmlcov/
 # Notebooks
 .ipynb_checkpoints/
 
-# Segredos locais do Streamlit (nunca versionar)
-.streamlit/secrets.toml
+# Segredos e credenciais (nunca versionar)
+.env
+.env.*
+!.env.example
+**/.streamlit/secrets.toml
+secrets.toml
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
 
 # Sistema operacional e editores
 .DS_Store
@@ -27,5 +37,17 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Dados enviados localmente durante testes manuais
+# Dados locais: bases reais nunca entram no repositório.
+# Só os arquivos sintéticos de teste (tests/fixtures) são versionados.
 uploads/
+dados/
+data/
+*.csv
+*.tsv
+*.xlsx
+*.xlsm
+*.xls
+*.parquet
+*.sqlite
+*.db
+!tests/fixtures/**

@@ -1,56 +1,89 @@
 # AlexWeb Data Quality
 
-**Diagnóstico, exploração estatística, avaliação e tratamento da qualidade de bases de dados.**
+[![CI](https://github.com/Alexweb2129/ALEXWEBDATAQUALITY/actions/workflows/ci.yml/badge.svg)](https://github.com/Alexweb2129/ALEXWEBDATAQUALITY/actions/workflows/ci.yml)
+![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
+![Versão 0.2.1](https://img.shields.io/badge/vers%C3%A3o-0.2.1-FFC727)
 
-Aplicação web que recebe uma base tabular (CSV ou Excel), reconhece seu esquema, calcula
-indicadores estatísticos, avalia a qualidade dos dados, permite tratamentos autorizados e
-rastreáveis e exporta a base tratada com um relatório de diagnóstico. Atua nas etapas que
-antecedem dashboards, análises de negócio e modelos de Machine Learning.
+**Diagnóstico, exploração estatística e avaliação da qualidade de bases de dados
+tabulares, com atenção especial aos formatos brasileiros.**
 
-> **Status:** em desenvolvimento · versão 0.2.1 (v0.2 Esquema concluída).
-> Acompanhe o progresso em [`docs/roteiro.md`](docs/roteiro.md).
+> 🚀 **Experimente online:** _link em breve_ (Streamlit Community Cloud)
 
-![Dashboard do AlexWeb Data Quality](docs/img/dashboard.png)
+Você envia uma planilha (CSV ou Excel) e a aplicação descobre como ela está organizada,
+reconhece o que cada coluna representa, mede a qualidade dos dados e ajuda a tratá-los
+de forma rastreável. É a etapa que vem **antes** de dashboards, análises de negócio e
+modelos de Machine Learning, onde a maior parte dos erros nasce.
 
-![Importação de dados com detecção de codificação, separador e valores ausentes](docs/img/importacao.png)
+Projeto de portfólio da [AlexWeb](https://alexweb.com.br/), desenvolvido em versões
+pequenas, cada uma testada e documentada.
 
 ![Esquema da base: tipos, natureza estatística, conformidade e justificativas](docs/img/esquema.png)
 
-## Destaques
+## O que já funciona
 
-- **Rigor estatístico documentado:** convenções explícitas (variância amostral × populacional,
-  interpolação de quantis, curtose de excesso) e testes com valores calculados à mão.
-- **Data Quality Score transparente:** metodologia própria, reproduzível, que informa a
-  cobertura da avaliação e não atribui nota a dimensões que não puderam ser avaliadas.
-- **Dados brasileiros:** vírgula decimal, datas no formato dia/mês/ano, CPF, CNPJ e CEP
-  com zeros à esquerda e validação estrutural.
-- **Tratamento rastreável:** a base original é preservada; toda operação é confirmada pelo
-  usuário, registrada em histórico e pode ser desfeita.
-- **Arquitetura reutilizável:** núcleo analítico independente da interface, garantido por
-  testes automatizados.
+**Importação (v0.1)**
+- CSV e Excel (.xlsx), com detecção automática de codificação (UTF-8, Windows-1252,
+  ISO-8859-1), separador e aba, todas corrigíveis pelo usuário.
+- Segurança: limites de tamanho, recusa de macros e arquivos disfarçados, proteção
+  contra *zip bomb* e XML malicioso.
+- 200 mil registros importados em poucos segundos.
 
-## Funcionalidades previstas
+**Esquema (v0.2)**
+- Reconhece texto, inteiro, decimal, data, data e hora e valores lógicos, incluindo
+  `1.234,56`, `R$ 9,90`, `12,5%`, `15/03/2024` e `sim/não`.
+- Protege identificadores: CPF, CNPJ e CEP mantêm os zeros à esquerda.
+- Classifica cada variável (nominal, ordinal, discreta, contínua, temporal,
+  identificador…) e **explica o porquê** de cada decisão.
+- Pergunta ao usuário quando a leitura é ambígua (`03/04/2024` é 3 de abril ou 4 de
+  março?) e permite corrigir qualquer classificação.
 
-| Módulo | Conteúdo |
+| Importação | Dashboard |
 |---|---|
-| Importação | CSV e XLSX, detecção de codificação e separador, seleção de abas |
-| Data Explorer | Esquema, classificação estatística das variáveis, perfil por coluna |
-| Estatística Descritiva | Tendência central, dispersão, posição, assimetria e curtose |
-| Data Quality | Completude, unicidade, consistência, validade e Data Quality Score |
-| Validação | Regras com severidade, ocorrências e sugestões de tratamento |
-| Outliers | IQR, z-score e z-score robusto, sem remoção automática |
-| Correlações | Covariância, Pearson e Spearman, com n por par |
-| Tratamento | Duplicados, imputação, padronização, conversão de tipos, desfazer |
-| Relatórios | Exportação segura em CSV/XLSX e relatório HTML |
+| ![Importação com detecção de codificação, separador e valores ausentes](docs/img/importacao.png) | ![Visão geral do roteiro no Dashboard](docs/img/dashboard.png) |
+
+## O que vem a seguir
+
+| Versão | Conteúdo |
+|---|---|
+| v0.3 | Estatística descritiva, frequências, histogramas e boxplots |
+| v0.4 | Dimensões de qualidade e **Data Quality Score** com metodologia própria |
+| v0.5 | Regras de validação com severidade (incluindo dígitos de CPF/CNPJ) |
+| v0.6 | Outliers (IQR, z-score, MAD) e correlações (Pearson, Spearman) |
+| v0.7 | Tratamento rastreável, com histórico e desfazer |
+| v0.8 | Exportação segura e relatório HTML |
+| v1.0 | Consolidação e refinamento |
+
+Detalhes e critérios de aceite em [`docs/roteiro.md`](docs/roteiro.md).
+
+## Princípios
+
+- **Rigor científico documentado:** convenções explícitas (variância amostral, quartis
+  por interpolação linear, curtose de excesso) e testes com valores calculados à mão.
+- **Transparência:** toda decisão automática vem com justificativa; nenhum cálculo é
+  delegado a modelos de linguagem.
+- **A base original nunca é alterada:** conversões e tratamentos geram novas versões.
+- **Privacidade:** os dados ficam só na memória da sessão e são descartados ao final.
+- **Arquitetura limpa:** o núcleo analítico (`alexweb_core`) não depende da interface,
+  o que é garantido por testes automatizados.
 
 ## Tecnologias
 
-Python 3.12 · pandas · python-calamine · Streamlit · Pytest · Ruff. As demais bibliotecas
-científicas (NumPy, SciPy, Plotly) são incorporadas à medida que cada versão as utiliza.
+Python 3.12 · pandas · python-calamine · Streamlit · Pytest · Ruff · GitHub Actions
+
+```
+src/alexweb_core/   núcleo analítico (importação, esquema; sem interface)
+app/                interface Streamlit (páginas em app/views/)
+tests/              testes automatizados e arquivos de teste sintéticos
+docs/               arquitetura, metodologia, roteiro e decisões registradas
+```
 
 ## Executar localmente
 
+Requer Python 3.12.
+
 ```bash
+git clone https://github.com/Alexweb2129/ALEXWEBDATAQUALITY.git
+cd ALEXWEBDATAQUALITY
 python3.12 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -e ".[app,dev]"
@@ -74,6 +107,12 @@ ruff check . && ruff format --check .
 - [Roteiro, critérios de aceite e convenções de cálculo](docs/roteiro.md)
 - [Decisões registradas](docs/decisoes/)
 - [Histórico de versões](CHANGELOG.md)
+
+## Desenvolvimento com IA
+
+O projeto é desenvolvido em parceria com assistentes de IA (Claude Code e Codex),
+seguindo as regras de [`AGENTS.md`](AGENTS.md): cada versão passa por testes, revisão
+e aprovação do responsável antes de ser incorporada.
 
 ## Licença
 
