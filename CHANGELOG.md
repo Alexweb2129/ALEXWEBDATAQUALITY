@@ -3,7 +3,17 @@
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o
 projeto adota o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
-## [0.2.3] — Python 3.14
+## [0.2.3] — Python 3.14 e atualização da publicação
+
+### Corrigido
+- Atualização automática no servidor: a interface nova chamava o núcleo antigo, ainda na
+  memória (`TypeError ... unexpected keyword argument 'header_row'`). O núcleo passa a
+  ser recarregado junto com a interface, e a sessão do visitante é reiniciada com aviso
+  (decisão 0007).
+
+### Adicionado
+- Teste que mantém `requirements.txt` e `pyproject.toml` alinhados.
+- `pyarrow==24.0.0` fixado no `requirements.txt`, a versão que o servidor instala.
 
 ### Alterado
 - O servidor de publicação usa Python 3.14. A suíte completa passa nessa versão, com

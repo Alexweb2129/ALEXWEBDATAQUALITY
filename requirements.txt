@@ -1,6 +1,15 @@
-# Dependências da aplicação publicada (Streamlit Community Cloud).
+# Dependências da aplicação publicada (Streamlit Community Cloud, Python 3.14).
 # Versões fixas, as mesmas validadas pela suíte de testes. Para desenvolvimento local,
 # use `pip install -e ".[app,dev]"` (ver README).
+#
+# O servidor também encontra o pyproject.toml e avisa "More than one requirements file
+# detected": ele usa este arquivo e ignora o outro. Os dois são mantidos alinhados pelo
+# teste tests/test_requirements.py.
 pandas==3.1.2
 python-calamine==0.10.0
 streamlit==1.68.0
+
+# Dependência indireta (do pandas e do Streamlit), fixada na versão que o servidor
+# instala: o Streamlit Community Cloud troca a 26.0.1 pela 24.0.0 por causa de uma falha
+# conhecida (segfault). Assim o CI testa exatamente o que roda na publicação.
+pyarrow==24.0.0
