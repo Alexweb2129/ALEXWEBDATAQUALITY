@@ -9,6 +9,6 @@ Os resultados são devolvidos como objetos Python simples, para que possam ser
 usados pela aplicação web, por notebooks, por testes ou por uma API futura.
 """
 
-__version__ = "0.2.2"
+__version__ = "0.2.3"
 
 __all__ = ["__version__"]

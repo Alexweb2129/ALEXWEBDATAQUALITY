@@ -8,6 +8,8 @@ com foco em rigor estatístico e boa apresentação visual.
 
 ## Decisão
 - **Python 3.12**, ambiente `venv` + `pip`, configuração em `pyproject.toml`.
+  *Atualização (v0.2.3):* o servidor de publicação usa Python 3.14. O desenvolvimento
+  continua em 3.12, e a integração contínua testa as duas versões.
 - **Streamlit** como interface: maior velocidade de desenvolvimento e hospedagem gratuita.
 - Bibliotecas científicas (pandas, NumPy, SciPy, Plotly, python-calamine, OpenPyXL) entram **na versão em
   que forem necessárias**, nunca antecipadamente.

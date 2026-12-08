@@ -1,8 +1,8 @@
 # AlexWeb Data Quality
 
 [![CI](https://github.com/Alexweb2129/ALEXWEBDATAQUALITY/actions/workflows/ci.yml/badge.svg)](https://github.com/Alexweb2129/ALEXWEBDATAQUALITY/actions/workflows/ci.yml)
-![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
-![Versão 0.2.2](https://img.shields.io/badge/vers%C3%A3o-0.2.2-FFC727)
+![Python 3.12 | 3.14](https://img.shields.io/badge/python-3.12%20%7C%203.14-blue)
+![Versão 0.2.3](https://img.shields.io/badge/vers%C3%A3o-0.2.3-FFC727)
 
 **Diagnóstico, exploração estatística e avaliação da qualidade de bases de dados
 tabulares, com atenção especial aos formatos brasileiros.**
@@ -70,7 +70,7 @@ Detalhes e critérios de aceite em [`docs/roteiro.md`](docs/roteiro.md).
 
 ## Tecnologias
 
-Python 3.12 · pandas · python-calamine · Streamlit · Pytest · Ruff · GitHub Actions
+Python 3.12 e 3.14 · pandas · python-calamine · Streamlit · Pytest · Ruff · GitHub Actions
 
 ```
 src/alexweb_core/   núcleo analítico (importação, esquema; sem interface)
@@ -81,7 +81,7 @@ docs/               arquitetura, metodologia, roteiro e decisões registradas
 
 ## Executar localmente
 
-Requer Python 3.12.
+Requer Python 3.12 ou mais recente (testado em 3.12 e 3.14).
 
 ```bash
 git clone https://github.com/Alexweb2129/ALEXWEBDATAQUALITY.git

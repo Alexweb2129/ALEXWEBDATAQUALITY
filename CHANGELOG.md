@@ -3,6 +3,14 @@
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o
 projeto adota o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.2.3] — Python 3.14
+
+### Alterado
+- O servidor de publicação usa Python 3.14. A suíte completa passa nessa versão, com
+  as mesmas dependências fixas, sem nenhuma alteração de código.
+- CI: testes completos em Python 3.12 (desenvolvimento) e 3.14 (publicação). A simulação
+  da publicação roda a suíte inteira e trata avisos de obsolescência como erro.
+
 ## [0.2.2] — Estrutura da planilha
 
 Ajustes a partir do primeiro teste com uma planilha real, na versão publicada.

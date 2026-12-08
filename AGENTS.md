@@ -42,7 +42,8 @@ importam mais do que a quantidade de funcionalidades.
 
 ## Convenções de código
 
-- Python 3.12. Identificadores em **inglês**; docstrings, comentários, interface e
+- Python 3.12 no desenvolvimento; a publicação roda em 3.14 e o CI testa as duas.
+  Identificadores em **inglês**; docstrings, comentários, interface e
   documentação em **português do Brasil**.
 - Funções puras para cálculos. Classes só quando houver justificativa (regras de
   validação, operações de tratamento, objetos de resultado).
