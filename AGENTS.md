@@ -47,6 +47,8 @@ importam mais do que a quantidade de funcionalidades.
 - Funções puras para cálculos. Classes só quando houver justificativa (regras de
   validação, operações de tratamento, objetos de resultado).
 - **Não adicionar dependências sem aprovação explícita do responsável pelo projeto.**
+  Toda dependência de execução fica no `pyproject.toml` **e** no `requirements.txt`
+  (versão fixa, usada na publicação no Streamlit Community Cloud).
   Ao propor uma, justificar a finalidade concreta.
 - Código simples e didático. Evitar abstrações criadas apenas para demonstrar técnica.
 

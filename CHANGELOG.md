@@ -3,6 +3,14 @@
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o
 projeto adota o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.2.1] — Publicação
+
+### Adicionado
+- `requirements.txt` com versões fixas para o Streamlit Community Cloud.
+- A aplicação encontra o núcleo em `src/` mesmo sem instalação do pacote.
+- Integração contínua: tarefa que simula o servidor de publicação (instala só o
+  `requirements.txt` e abre todas as páginas).
+
 ## [0.2.0] — v0.2 Esquema
 
 ### Adicionado

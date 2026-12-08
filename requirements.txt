@@ -1,0 +1,6 @@
+# Dependências da aplicação publicada (Streamlit Community Cloud).
+# Versões fixas, as mesmas validadas pela suíte de testes. Para desenvolvimento local,
+# use `pip install -e ".[app,dev]"` (ver README).
+pandas==3.1.2
+python-calamine==0.10.0
+streamlit==1.68.0

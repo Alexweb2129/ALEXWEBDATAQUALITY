@@ -28,3 +28,20 @@ jobs:
 
       - name: Testes (Pytest)
         run: pytest
+
+  publicacao:
+    # Simula o servidor de publicação: só o requirements.txt, sem instalar o projeto.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar como na publicação
+        run: pip install -r requirements.txt pytest
+
+      - name: A aplicação abre e todas as páginas renderizam
+        run: pytest tests/test_app_smoke.py

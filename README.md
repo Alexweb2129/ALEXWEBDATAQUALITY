@@ -7,7 +7,7 @@ indicadores estatísticos, avalia a qualidade dos dados, permite tratamentos aut
 rastreáveis e exporta a base tratada com um relatório de diagnóstico. Atua nas etapas que
 antecedem dashboards, análises de negócio e modelos de Machine Learning.
 
-> **Status:** em desenvolvimento · versão 0.2.0 (v0.2 Esquema concluída).
+> **Status:** em desenvolvimento · versão 0.2.1 (v0.2 Esquema concluída).
 > Acompanhe o progresso em [`docs/roteiro.md`](docs/roteiro.md).
 
 ![Dashboard do AlexWeb Data Quality](docs/img/dashboard.png)
@@ -56,6 +56,8 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -e ".[app,dev]"
 streamlit run app/main.py
 ```
+
+A versão publicada usa o `requirements.txt`, com as versões fixas validadas pelos testes.
 
 Testes e verificação de código:
 

@@ -9,10 +9,19 @@ A interface apenas coleta as escolhas do usuário, chama o núcleo analítico
 Cada página fica em app/views/<chave>.py e é descrita em ui/registry.py.
 """
 
-import streamlit as st
+import sys
+from pathlib import Path
 
-from ui.layout import ASSETS_DIR, apply_style, sidebar_brand, sidebar_footer
-from ui.registry import PAGES
+# Na publicação (requirements.txt) o núcleo não é instalado como pacote: ele é lido
+# diretamente de src/. Localmente, com `pip install -e .`, este trecho não tem efeito.
+_SRC = Path(__file__).resolve().parents[1] / "src"
+if str(_SRC) not in sys.path:
+    sys.path.insert(0, str(_SRC))
+
+import streamlit as st  # noqa: E402
+
+from ui.layout import ASSETS_DIR, apply_style, sidebar_brand, sidebar_footer  # noqa: E402
+from ui.registry import PAGES  # noqa: E402
 
 
 def build_navigation() -> dict[str, list[st.Page]]:
