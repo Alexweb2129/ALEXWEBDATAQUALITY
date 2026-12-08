@@ -188,13 +188,88 @@ def test_excel_lista_abas_com_indicacao_de_ocultas():
     ]
 
 
-def test_excel_ignora_linha_vazia_antes_do_cabecalho_e_mantem_as_do_meio():
+def test_excel_ignora_linha_vazia_antes_do_cabecalho_e_remove_as_do_meio():
     result = load("multiplas_abas.xlsx", sheet="Clientes")
+    assert records(result) == [{"id": "1", "nome": "Ana"}, {"id": "2", "nome": "Bia"}]
+    assert result.empty_rows == 1
+    assert "linhas_vazias" in notice_codes(result)
+
+
+def test_linhas_vazias_mantidas_por_escolha():
+    result = load("multiplas_abas.xlsx", sheet="Clientes", drop_empty_rows=False)
     assert records(result) == [
         {"id": "1", "nome": "Ana"},
         {"id": None, "nome": None},
         {"id": "2", "nome": "Bia"},
     ]
+
+
+# --- Planilhas com título, linhas e colunas vazias -------------------------------------
+
+
+def test_excel_com_titulo_detecta_cabecalho_e_remove_linhas_vazias():
+    result = load("relatorio_com_titulo.xlsx")
+    # Linha 1: título mesclado; linha 2: vazia; cabeçalho na linha 3, como no Excel.
+    assert result.header_row == 2
+    assert result.top_rows[:3] == [
+        "JANEIRO",
+        "(linha vazia)",
+        "data | cliente | valor | observacao",
+    ]
+    assert list(result.data.columns) == ["data", "cliente", "coluna_3", "valor", "observacao"]
+    assert records(result) == [
+        {
+            "data": "2024-01-05",
+            "cliente": "Ana",
+            "coluna_3": None,
+            "valor": "150",
+            "observacao": None,
+        },
+        {
+            "data": "2024-01-12",
+            "cliente": "Bia",
+            "coluna_3": None,
+            "valor": "89.9",
+            "observacao": None,
+        },
+        {
+            "data": "2024-01-20",
+            "cliente": "Caio",
+            "coluna_3": None,
+            "valor": "1200.5",
+            "observacao": None,
+        },
+    ]
+    assert result.empty_rows == 2  # a linha em branco depois do último registro não é lida
+    assert result.empty_columns == ["coluna_3", "observacao"]
+    assert {"linhas_acima_do_cabecalho", "linhas_vazias", "colunas_vazias"} <= notice_codes(result)
+    title = next(n for n in result.notices if n.code == "linhas_acima_do_cabecalho")
+    assert "“JANEIRO”" in title.message
+    assert "(linha vazia)" not in title.message
+
+
+def test_excel_com_titulo_remove_colunas_vazias_por_escolha():
+    result = load("relatorio_com_titulo.xlsx", drop_empty_columns=True)
+    assert list(result.data.columns) == ["data", "cliente", "valor"]
+    assert result.empty_columns == ["coluna_3", "observacao"]
+
+
+def test_csv_com_titulo_e_registros_intercalados():
+    result = load("relatorio_com_titulo.csv")
+    assert result.header_row == 2
+    assert list(result.data.columns) == ["data", "cliente", "valor", "observacao"]
+    assert [r["cliente"] for r in records(result)] == ["Ana", "Bia", "Caio"]
+    assert result.empty_rows == 2
+    assert result.empty_columns == ["observacao"]
+    # Todos os registros têm 4 campos, como o cabeçalho: nenhum é irregular.
+    assert "registros_irregulares" not in notice_codes(result)
+
+
+def test_usuario_escolhe_a_linha_do_cabecalho():
+    result = load("relatorio_com_titulo.csv", header_row=0)
+    assert list(result.data.columns)[0] == "Relatório de vendas"
+    title = next(n for n in result.notices if n.code == "colunas_sem_nome")
+    assert title.message
 
 
 def test_excel_renomeado_para_csv_e_lido_como_excel():

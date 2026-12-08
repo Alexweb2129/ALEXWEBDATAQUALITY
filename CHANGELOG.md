@@ -3,6 +3,27 @@
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o
 projeto adota o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.2.2] — Estrutura da planilha
+
+Ajustes a partir do primeiro teste com uma planilha real, na versão publicada.
+
+### Adicionado
+- Detecção automática da linha do cabeçalho: títulos acima da tabela ("JANEIRO",
+  "Relatório de vendas") são desconsiderados, com aviso. Regra determinística,
+  documentada em `docs/metodologia/importacao.md`.
+- Escolha manual da linha do cabeçalho entre as 20 primeiras, na nova seção
+  "Estrutura da tabela" da Importação.
+- Colunas totalmente vazias são sinalizadas e podem ser removidas (desligado por padrão:
+  uma coluna vazia é um achado de completude).
+- Versão do Python exibida no menu lateral.
+- CI: a simulação da publicação também roda em Python 3.13.
+
+### Alterado
+- Linhas totalmente vazias entre os registros passam a ser removidas por padrão, com
+  aviso e opção para mantê-las. Antes eram mantidas como registros sem valores.
+- Registros irregulares (CSV) são comparados com a linha do cabeçalho escolhida, e não
+  mais com a primeira linha do arquivo.
+
 ## [0.2.1] — Publicação
 
 ### Adicionado

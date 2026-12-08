@@ -72,18 +72,61 @@ Consistência abaixo de 0,9 gera um aviso de baixa confiança.
 
 ## Registros irregulares
 
-Registros com quantidade de campos diferente do cabeçalho **não são descartados**: os
+Registros com quantidade de campos diferente da linha do cabeçalho **não são descartados**: os
 campos faltantes ficam vazios e os excedentes formam colunas adicionais (`coluna_<n>`).
 A quantidade e a numeração desses registros são informadas ao usuário. Descartar linhas
 silenciosamente esconderia um problema de qualidade e perderia dados.
+
+## Estrutura da tabela (v0.2.2)
+
+Implementação: `src/alexweb_core/ingestion/structure.py`.
+
+Planilhas feitas para leitura humana costumam ter título acima da tabela, linhas em
+branco entre os registros e colunas vazias de espaçamento. Depois da leitura, a grade
+completa (todas as linhas) passa por esta etapa.
+
+Uma célula está **em branco** quando é vazia ou contém só espaços. Marcadores como `NA`
+ou `-` não são brancos: uma linha formada por eles continua sendo um registro.
+
+### Linha do cabeçalho
+
+Detecção automática: a **primeira linha, entre as 20 primeiras**, que
+
+1. tem pelo menos **metade** das células preenchidas da linha mais larga entre as 50
+   primeiras (e no mínimo duas). Isso descarta títulos de uma ou duas células;
+2. é formada **majoritariamente por textos** que não são números nem datas (`10`,
+   `1.234,56`, `R$ 9,90`, `12%`, `15/03/2024` contam como valores, não como nomes).
+
+Se nenhuma linha atender, ou se a tabela tiver uma única coluna, usa-se a primeira, como
+na leitura tradicional. As linhas acima do cabeçalho são desconsideradas e citadas num
+aviso. O usuário pode escolher outra linha entre as 20 primeiras.
+
+| Situação | Cabeçalho escolhido |
+|---|---|
+| `JANEIRO` / `data, cliente, valor` / registros | linha 2 |
+| título, subtítulo, linha vazia, cabeçalho | linha 4 |
+| cabeçalho com algumas células vazias | linha 1 (metade basta) |
+| `2022, 2023` / números | linha 1 (nenhuma linha textual) |
+
+Limitação: um cabeçalho formado só por números (anos, por exemplo) seguido de linhas
+textuais pode não ser reconhecido; nesse caso, a escolha manual resolve.
+
+### Linhas e colunas totalmente vazias
+
+- **Linhas** sem nenhum valor entre os registros são **removidas por padrão**, com aviso da
+  quantidade. São espaçamento visual, não registros. A remoção pode ser desligada.
+- **Colunas** sem nenhum valor são **sinalizadas e mantidas por padrão**. Uma coluna vazia
+  pode ser só espaçamento, mas também pode ser um campo que nunca foi preenchido, o que é
+  um achado de completude para a avaliação de qualidade (v0.4). A remoção é uma escolha
+  do usuário.
 
 ## Excel
 
 - A leitura usa o `python-calamine` (decisão 0005) e obtém o **último valor calculado** das
   fórmulas: nenhuma fórmula é executada.
 - A primeira aba **visível** é selecionada por padrão; abas ocultas são listadas e indicadas.
-- Linhas vazias antes do cabeçalho e depois do último registro são ignoradas; linhas vazias
-  entre registros são mantidas.
+- Linhas vazias antes da primeira linha preenchida e depois do último registro são
+  ignoradas. Linhas vazias entre registros seguem a regra da seção "Estrutura da tabela".
 - Conversão para texto:
 
 | Valor no Excel | Texto |
@@ -137,5 +180,5 @@ Na v0.1.0, com o openpyxl, o mesmo arquivo .xlsx levava cerca de 51 s.
 - Células mescladas do Excel: apenas a primeira célula da mesclagem recebe o valor. A
   importação avisa quando a aba contém células mescladas.
 - Fórmulas de arquivos gerados por programas que não salvam o valor calculado chegam vazias.
-- O cabeçalho é sempre a primeira linha preenchida; tabelas com títulos ou várias linhas de
-  cabeçalho precisam de ajuste prévio.
+- Cabeçalhos em várias linhas (por exemplo, "Vendas" mesclado sobre "Jan" e "Fev") não são
+  combinados: escolhe-se uma única linha de cabeçalho.

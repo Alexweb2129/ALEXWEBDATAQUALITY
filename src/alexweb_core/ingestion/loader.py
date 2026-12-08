@@ -17,6 +17,7 @@ from alexweb_core.ingestion.models import (
     IngestionError,
     SheetInfo,
 )
+from alexweb_core.ingestion.structure import empty_rows_and_columns, split_header, top_rows
 from alexweb_core.ingestion.text import decode_text, detect_delimiter, detect_encoding
 
 TEXT_EXTENSIONS = {".csv", ".txt", ".tsv"}
@@ -122,8 +123,7 @@ def load_file(
                         "se necessário, escolha o separador nas opções de leitura.",
                     )
                 )
-        raw_header, body, read_notices = read_csv_text(text, delimiter.delimiter, limits)
-        notices.extend(read_notices)
+        grid, field_counts = read_csv_text(text, delimiter.delimiter, limits)
         result_kwargs = {"encoding": encoding, "delimiter": delimiter}
     else:
         if PurePath(file_name).suffix.lower() not in EXCEL_EXTENSIONS:
@@ -136,13 +136,46 @@ def load_file(
             )
         sheets = excel_reader.list_sheets(data, limits)
         sheet = options.sheet or next((s.name for s in sheets if not s.hidden), sheets[0].name)
-        raw_header, body, read_notices = excel_reader.read_sheet(data, sheet, limits)
+        grid, read_notices = excel_reader.read_sheet(data, sheet, limits)
         notices.extend(read_notices)
+        field_counts = None
         result_kwargs = {"sheet": sheet, "sheets": sheets}
 
+    header_row, raw_header, body, structure_notices = split_header(
+        grid, options.header_row, field_counts
+    )
+    notices.extend(structure_notices)
     names, header_notices = normalize_headers(raw_header)
     notices.extend(header_notices)
     body.columns = names
+
+    empty_rows, empty_columns = empty_rows_and_columns(body)
+    n_empty_rows = int(empty_rows.sum())
+    if n_empty_rows:
+        if options.drop_empty_rows:
+            body = body[~empty_rows].reset_index(drop=True)
+            message = (
+                f"{n_empty_rows} linha(s) totalmente vazia(s) entre os registros foram "
+                "removidas. Para mantê-las, desmarque a opção em “Estrutura da tabela”."
+            )
+        else:
+            message = (
+                f"{n_empty_rows} registro(s) não têm nenhum valor preenchido (linhas em "
+                "branco). Eles foram mantidos por sua escolha."
+            )
+        notices.append(ImportNotice("linhas_vazias", message))
+    if empty_columns:
+        listed = ", ".join(empty_columns[:8]) + (" …" if len(empty_columns) > 8 else "")
+        if options.drop_empty_columns:
+            body = body.drop(columns=empty_columns)
+            message = f"{len(empty_columns)} coluna(s) sem nenhum valor foram removidas: {listed}."
+        else:
+            message = (
+                f"{len(empty_columns)} coluna(s) não têm nenhum valor preenchido: {listed}. "
+                "Elas foram mantidas e contarão como ausentes na avaliação de qualidade; "
+                "remova-as em “Estrutura da tabela” se forem só espaçamento."
+            )
+        notices.append(ImportNotice("colunas_vazias", message))
 
     frame, missing_by_token = apply_missing_tokens(
         body, options.missing_tokens, options.whitespace_as_missing
@@ -159,5 +192,9 @@ def load_file(
         file_format=file_format,
         missing_by_token=missing_by_token,
         notices=notices,
+        header_row=header_row,
+        top_rows=top_rows(grid),
+        empty_rows=n_empty_rows,
+        empty_columns=list(empty_columns),
         **result_kwargs,
     )

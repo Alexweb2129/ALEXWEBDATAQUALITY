@@ -2,12 +2,12 @@
 
 [![CI](https://github.com/Alexweb2129/ALEXWEBDATAQUALITY/actions/workflows/ci.yml/badge.svg)](https://github.com/Alexweb2129/ALEXWEBDATAQUALITY/actions/workflows/ci.yml)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
-![Versão 0.2.1](https://img.shields.io/badge/vers%C3%A3o-0.2.1-FFC727)
+![Versão 0.2.2](https://img.shields.io/badge/vers%C3%A3o-0.2.2-FFC727)
 
 **Diagnóstico, exploração estatística e avaliação da qualidade de bases de dados
 tabulares, com atenção especial aos formatos brasileiros.**
 
-> 🚀 **Experimente online:** _link em breve_ (Streamlit Community Cloud)
+> 🚀 **Experimente online:** [alexweb-dataquality.streamlit.app](https://alexweb-dataquality.streamlit.app)
 
 Você envia uma planilha (CSV ou Excel) e a aplicação descobre como ela está organizada,
 reconhece o que cada coluna representa, mede a qualidade dos dados e ajuda a tratá-los
@@ -24,6 +24,8 @@ pequenas, cada uma testada e documentada.
 **Importação (v0.1)**
 - CSV e Excel (.xlsx), com detecção automática de codificação (UTF-8, Windows-1252,
   ISO-8859-1), separador e aba, todas corrigíveis pelo usuário.
+- Planilhas feitas para leitura humana: detecta títulos acima da tabela e a linha do
+  cabeçalho, remove linhas em branco entre registros e sinaliza colunas vazias.
 - Segurança: limites de tamanho, recusa de macros e arquivos disfarçados, proteção
   contra *zip bomb* e XML malicioso.
 - 200 mil registros importados em poucos segundos.

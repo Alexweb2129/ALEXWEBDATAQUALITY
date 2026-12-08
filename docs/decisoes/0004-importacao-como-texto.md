@@ -23,3 +23,13 @@
 - A leitura de Excel grande era lenta (~51 s para 200 mil registros), o que motivou a
   decisão 0005.
 - Toda análise posterior parte de uma base de texto com `pd.NA` nos ausentes.
+
+## Revisão (v0.2.2) — estrutura da planilha
+
+Após o primeiro teste com uma planilha real:
+
+- O cabeçalho deixa de ser sempre a primeira linha: é detectado por regra determinística
+  e pode ser escolhido pelo usuário (`docs/metodologia/importacao.md`).
+- Linhas totalmente vazias entre registros passam a ser removidas por padrão, com aviso.
+  O item 4 continua valendo para registros com conteúdo: nenhum é descartado.
+- Colunas totalmente vazias são sinalizadas e só removidas por escolha do usuário.

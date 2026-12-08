@@ -18,7 +18,9 @@ são verificados em `tests/test_ingestion_fixtures.py`.
 | `identificadores_com_zeros.csv` | CPF, CEP e códigos com zeros à esquerda | Zeros preservados |
 | `coluna_unica.csv` | Uma única coluna | Importado |
 | `linhas_em_branco.csv` | Linhas em branco | Linhas em branco ignoradas |
-| `multiplas_abas.xlsx` | 4 abas: dados, linha vazia antes do cabeçalho, vazia, oculta | 1ª aba visível por padrão; conversões corretas |
+| `relatorio_com_titulo.xlsx` | Título mesclado (“JANEIRO”), linha vazia, cabeçalho na linha 3, linhas em branco entre registros, coluna sem nome nem valores, coluna “observacao” vazia | Cabeçalho detectado na linha 3; 3 registros; 2 colunas vazias sinalizadas |
+| `relatorio_com_titulo.csv` | Duas linhas de título, registros intercalados com `;;;`, coluna vazia | Cabeçalho detectado na linha 3; 3 registros; coluna vazia sinalizada |
+| `multiplas_abas.xlsx` | 4 abas: dados, linha vazia antes do cabeçalho e entre registros, vazia, oculta | 1ª aba visível por padrão; conversões corretas; linha vazia entre registros removida |
 | `excel_renomeado.csv` | Excel com extensão .csv | Lido como Excel + aviso |
 | `vazio.csv` | Arquivo de 0 bytes | Recusado: `arquivo_vazio` |
 | `binario_disfarcado.csv` | Imagem com extensão .csv | Recusado: `arquivo_binario` |

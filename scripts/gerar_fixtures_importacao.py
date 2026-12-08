@@ -113,8 +113,43 @@ def gerar_xlsx() -> None:
     (DESTINO / "com_macro.xlsx").write_bytes(com_macro.getvalue())
 
 
+def gerar_planilhas_com_titulo() -> None:
+    """Planilhas montadas para leitura humana: título acima da tabela, linhas em branco
+    entre os registros e colunas vazias (uma com nome, outra só de espaçamento)."""
+    wb = Workbook()
+    aba = wb.active
+    aba.title = "Janeiro"
+    aba["A1"] = "JANEIRO"
+    aba.merge_cells("A1:E1")
+    # Linha 2 em branco; cabeçalho na linha 3. A coluna C não tem nome nem valores.
+    aba.append([])
+    aba.append(["data", "cliente", None, "valor", "observacao"])
+    registros = [
+        (dt.datetime(2024, 1, 5), "Ana", 150.0),
+        (dt.datetime(2024, 1, 12), "Bia", 89.9),
+        (dt.datetime(2024, 1, 20), "Caio", 1200.5),
+    ]
+    for data, cliente, valor in registros:
+        aba.append([data, cliente, None, valor, None])
+        aba.append([])  # linha em branco entre os registros
+    wb.save(DESTINO / "relatorio_com_titulo.xlsx")
+
+    texto(
+        "relatorio_com_titulo.csv",
+        "Relatório de vendas;;;\n"
+        "Emitido em 05/02/2024;;;\n"
+        "data;cliente;valor;observacao\n"
+        "05/01/2024;Ana;150,00;\n"
+        ";;;\n"
+        "12/01/2024;Bia;89,90;\n"
+        ";;;\n"
+        "20/01/2024;Caio;1.200,50;\n",
+    )
+
+
 if __name__ == "__main__":
     DESTINO.mkdir(parents=True, exist_ok=True)
     gerar_csvs()
     gerar_xlsx()
+    gerar_planilhas_com_titulo()
     print(f"Arquivos gerados em {DESTINO}")

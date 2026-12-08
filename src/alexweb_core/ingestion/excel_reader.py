@@ -112,8 +112,11 @@ def cell_to_text(value: object) -> str | None:
 
 def read_sheet(
     data: bytes, sheet: str, limits: ImportLimits
-) -> tuple[list[object], pd.DataFrame, list[ImportNotice]]:
-    """Lê uma aba e devolve (cabeçalho original, registros com colunas posicionais, avisos)."""
+) -> tuple[pd.DataFrame, list[ImportNotice]]:
+    """Lê uma aba e devolve (todas as linhas com colunas posicionais, avisos).
+
+    A separação entre cabeçalho e registros é feita depois (ver ``structure.py``).
+    """
     check_xlsx_safety(data, limits)
     # Linhas vazias antes do cabeçalho e depois do último registro não fazem parte da
     # tabela. As vazias entre registros são guardadas só quando aparece um registro depois
@@ -174,6 +177,4 @@ def read_sheet(
         )
 
     padded = [(row + [None] * width)[:width] for row in rows]
-    header = padded[0]
-    body = pd.DataFrame(padded[1:], columns=range(width), dtype=object)
-    return header, body, notices
+    return pd.DataFrame(padded, columns=range(width), dtype=object), notices

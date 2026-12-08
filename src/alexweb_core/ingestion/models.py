@@ -81,6 +81,13 @@ class ImportOptions:
     sheet: str | None = None
     missing_tokens: tuple[str, ...] = DEFAULT_MISSING_TOKENS
     whitespace_as_missing: bool = True
+    header_row: int | None = None
+    """Posição (a partir de 0) da linha do cabeçalho; ``None`` detecta automaticamente."""
+    drop_empty_rows: bool = True
+    """Remove registros sem nenhum valor (linhas em branco entre os dados)."""
+    drop_empty_columns: bool = False
+    """Remove colunas sem nenhum valor. Desligado por padrão: uma coluna inteiramente
+    vazia é um achado de qualidade (completude) e sua remoção deve ser uma escolha."""
 
 
 @dataclass
@@ -103,6 +110,14 @@ class ImportResult:
     sheets: list[SheetInfo] = field(default_factory=list)
     missing_by_token: dict[str, int] = field(default_factory=dict)
     notices: list[ImportNotice] = field(default_factory=list)
+    header_row: int = 0
+    """Posição (a partir de 0) da linha usada como cabeçalho."""
+    top_rows: list[str] = field(default_factory=list)
+    """Resumo das primeiras linhas do arquivo, para a escolha do cabeçalho."""
+    empty_rows: int = 0
+    """Registros sem nenhum valor encontrados (removidos ou não, conforme as opções)."""
+    empty_columns: list[str] = field(default_factory=list)
+    """Colunas sem nenhum valor encontradas (removidas ou não, conforme as opções)."""
 
     @property
     def n_rows(self) -> int:

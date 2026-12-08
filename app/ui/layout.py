@@ -1,5 +1,6 @@
 """Componentes visuais reutilizados pelas páginas da aplicação."""
 
+import sys
 from pathlib import Path
 
 import streamlit as st
@@ -52,7 +53,8 @@ def sidebar_footer() -> None:
                 st.caption(":material/pending: Esquema não confirmado")
         else:
             st.caption(":material/dataset: Nenhuma base carregada")
-        st.caption(f"Versão {__version__} · em desenvolvimento")
+        python = f"{sys.version_info.major}.{sys.version_info.minor}"
+        st.caption(f"Versão {__version__} · Python {python} · em desenvolvimento")
 
 
 def page_header(page: PageSpec) -> None:
