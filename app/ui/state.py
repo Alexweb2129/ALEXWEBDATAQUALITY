@@ -7,6 +7,7 @@ disco e tudo é descartado quando a sessão termina.
 import streamlit as st
 
 from alexweb_core.ingestion import FileFormat, ImportResult
+from alexweb_core.quality import QualityConfig, QualityReport, assess_quality
 from alexweb_core.schema import DatasetSchema, NumberFormat, TypedDataset, convert, infer_schema
 from alexweb_core.stats import ColumnProfile, profile_column
 
@@ -15,6 +16,8 @@ _SCHEMA_KEY = "schema"
 _SCHEMA_VERSION_KEY = "schema_version"
 _TYPED_KEY = "_typed_cache"
 _PROFILES_KEY = "_profiles_cache"
+_QUALITY_KEY = "_quality_cache"
+_QUALITY_CONFIG_KEY = "quality_config"
 
 
 def get_dataset() -> ImportResult | None:
@@ -25,17 +28,19 @@ def get_dataset() -> ImportResult | None:
 def set_dataset(result: ImportResult) -> None:
     """Define a base usada por todas as análises; o esquema anterior é descartado."""
     st.session_state[_DATASET_KEY] = result
+    st.session_state.pop(_QUALITY_CONFIG_KEY, None)
     _clear_schema()
 
 
 def clear_dataset() -> None:
     """Remove a base ativa da sessão."""
     st.session_state.pop(_DATASET_KEY, None)
+    st.session_state.pop(_QUALITY_CONFIG_KEY, None)
     _clear_schema()
 
 
 def _clear_schema() -> None:
-    for key in (_SCHEMA_KEY, _TYPED_KEY, _PROFILES_KEY):
+    for key in (_SCHEMA_KEY, _TYPED_KEY, _PROFILES_KEY, _QUALITY_KEY):
         st.session_state.pop(key, None)
     st.session_state[_SCHEMA_VERSION_KEY] = st.session_state.get(_SCHEMA_VERSION_KEY, 0) + 1
 
@@ -64,6 +69,7 @@ def set_schema(schema: DatasetSchema) -> None:
     st.session_state[_SCHEMA_KEY] = schema
     st.session_state.pop(_TYPED_KEY, None)
     st.session_state.pop(_PROFILES_KEY, None)
+    st.session_state.pop(_QUALITY_KEY, None)
     st.session_state[_SCHEMA_VERSION_KEY] = st.session_state.get(_SCHEMA_VERSION_KEY, 0) + 1
 
 
@@ -109,4 +115,28 @@ def get_profiles() -> dict[str, ColumnProfile] | None:
         }
         cached = (schema_version(), profiles)
         st.session_state[_PROFILES_KEY] = cached
+    return cached[1]
+
+
+def get_quality_config() -> QualityConfig:
+    """Colunas opcionais, chave e pesos escolhidos pelo usuário (padrão: nenhum)."""
+    return st.session_state.get(_QUALITY_CONFIG_KEY, QualityConfig())
+
+
+def set_quality_config(config: QualityConfig) -> None:
+    st.session_state[_QUALITY_CONFIG_KEY] = config
+
+
+def get_quality() -> QualityReport | None:
+    """Avaliação de qualidade da base ativa (recalculada quando o esquema ou a
+    configuração mudam)."""
+    dataset, schema, typed = get_dataset(), get_schema(), get_typed()
+    if dataset is None or schema is None or typed is None:
+        return None
+    config = get_quality_config()
+    signature = (schema_version(), repr(config))
+    cached = st.session_state.get(_QUALITY_KEY)
+    if cached is None or cached[0] != signature:
+        cached = (signature, assess_quality(dataset.data, schema, typed, config))
+        st.session_state[_QUALITY_KEY] = cached
     return cached[1]

@@ -79,6 +79,9 @@ SALES_ISSUES = {
     "quantidade_negativa": 1,
     "valores_extremos": 2,
     "registros_duplicados": 3,
+    "variantes_de_caixa": 4,
+    "espacos_extras": 3,
+    "data_em_outro_formato": 2,
 }
 """Problemas inseridos na base de vendas, com a quantidade exata de cada um."""
 
@@ -133,6 +136,15 @@ def sales_records(rows: int = SALES_ROWS, seed: int = SALES_SEED) -> list[dict[s
     records[next(take)]["quantidade"] = "-2"
     for extreme in (250_000.0, 480_000.0):  # erros de digitação típicos (zeros a mais)
         records[next(take)]["valor_total"] = _money(extreme)
+    for _ in range(SALES_ISSUES["variantes_de_caixa"]):  # "Site", "LOJA"...
+        record = records[next(take)]
+        record["canal"] = record["canal"].upper() if rng.random() < 0.5 else record["canal"].title()
+    for _ in range(SALES_ISSUES["espacos_extras"]):
+        records[next(take)]["uf"] += " "  # "SP " (posições distintas: a UF está preenchida)
+    for _ in range(SALES_ISSUES["data_em_outro_formato"]):  # ISO em vez de dd/mm/aaaa
+        record = records[next(take)]
+        day, month, year = record["data_pedido"].split("/")
+        record["data_pedido"] = f"{year}-{month}-{day}"
     for _ in range(SALES_ISSUES["registros_duplicados"]):
         records.append(dict(records[next(take)]))
     return records

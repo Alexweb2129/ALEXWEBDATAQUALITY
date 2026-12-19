@@ -42,7 +42,7 @@ gráficos de categorias; bases de referência e gerador de bases sintéticas.
   fictícias com problemas conhecidos. Gerar bases sob medida pela interface fica para
   quando a avaliação de qualidade precisar (v0.4 em diante).
 
-### v0.4 — Qualidade e Data Quality Score
+### v0.4 — Qualidade e Data Quality Score ✅
 Completude, unicidade, consistência, validade de esquema, padrões de ausência, DQS e Dashboard.
 - Os exemplos de cálculo manual do DQS batem exatamente.
 - Base vazia resulta em "não calculável"; a cobertura e os motivos são exibidos.
@@ -94,7 +94,6 @@ desempenho, documentação final e publicação gratuita.
 | Correlação | Exclusão par a par, n por par; "indefinida" para n < 3 ou coluna constante |
 | Datas | Dia primeiro (padrão brasileiro); datas ambíguas geram pergunta |
 
-Metodologias detalhadas ficam em `docs/metodologia/` (`importacao.md`, `esquema.md` e
-`estatistica.md`).
-A metodologia completa do Data Quality Score será documentada em `docs/metodologia/dqs.md`
-na versão v0.4.
+Metodologias detalhadas ficam em `docs/metodologia/` (`importacao.md`, `esquema.md`,
+`estatistica.md` e `dqs.md`).
+A metodologia do Data Quality Score está em `docs/metodologia/dqs.md`.

@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Alexweb2129/ALEXWEBDATAQUALITY/actions/workflows/ci.yml/badge.svg)](https://github.com/Alexweb2129/ALEXWEBDATAQUALITY/actions/workflows/ci.yml)
 ![Python 3.12 | 3.14](https://img.shields.io/badge/python-3.12%20%7C%203.14-blue)
-![Versão 0.3.0](https://img.shields.io/badge/vers%C3%A3o-0.3.0-FFC727)
+![Versão 0.4.0](https://img.shields.io/badge/vers%C3%A3o-0.4.0-FFC727)
 
 **Diagnóstico, exploração estatística e avaliação da qualidade de bases de dados
 tabulares, com atenção especial aos formatos brasileiros.**
@@ -48,6 +48,16 @@ pequenas, cada uma testada e documentada.
 - Bases de exemplo prontas: quarteto de Anscombe e vendas fictícias com problemas de
   qualidade conhecidos.
 
+**Qualidade e Data Quality Score (v0.4)**
+- Quatro dimensões (completude, unicidade, consistência e validade), cada uma com
+  numerador e denominador à vista.
+- **Data Quality Score** de 0 a 100, com metodologia própria documentada, cobertura da
+  avaliação e exemplo calculado à mão. Dimensões sem dados ficam fora da média, nunca
+  valem 0 nem 100.
+- Registros duplicados (inteiros ou por chave), variantes como "SP"/"SP " e
+  "site"/"SITE", datas em formatos misturados e padrões de ausência.
+- Dashboard com os indicadores da base e os principais problemas.
+
 | Importação | Dashboard |
 |---|---|
 | ![Importação com detecção de codificação, separador e valores ausentes](docs/img/importacao.png) | ![Visão geral do roteiro no Dashboard](docs/img/dashboard.png) |
@@ -56,7 +66,6 @@ pequenas, cada uma testada e documentada.
 
 | Versão | Conteúdo |
 |---|---|
-| v0.4 | Dimensões de qualidade e **Data Quality Score** com metodologia própria |
 | v0.5 | Regras de validação com severidade (incluindo dígitos de CPF/CNPJ) |
 | v0.6 | Outliers (IQR, z-score, MAD) e correlações (Pearson, Spearman) |
 | v0.7 | Tratamento rastreável, com histórico e desfazer |
@@ -115,6 +124,7 @@ ruff check . && ruff format --check .
 - [Metodologia da importação](docs/metodologia/importacao.md)
 - [Metodologia do esquema](docs/metodologia/esquema.md)
 - [Metodologia da estatística descritiva](docs/metodologia/estatistica.md)
+- [Metodologia da qualidade e do DQS](docs/metodologia/dqs.md)
 - [Roteiro, critérios de aceite e convenções de cálculo](docs/roteiro.md)
 - [Decisões registradas](docs/decisoes/)
 - [Histórico de versões](CHANGELOG.md)

@@ -3,6 +3,25 @@
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o
 projeto adota o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.4.0] — Qualidade e Data Quality Score
+
+### Adicionado
+- Página **Data Quality**: completude, unicidade, consistência e validade, cada uma com
+  numerador, denominador e motivo quando não avaliável.
+- **Data Quality Score** (metodologia própria v1.0): média ponderada das dimensões
+  avaliáveis, cobertura, alertas críticos e lista de problemas. Documentado em
+  `docs/metodologia/dqs.md`, com exemplo calculado à mão (decisão 0009).
+- Configuração da avaliação: chave do registro, colunas opcionais e pesos.
+- Consistência: espaços extras, variantes de caixa ou acento e datas em formato
+  diferente do predominante, com exemplos.
+- Padrões de ausência (combinações de colunas ausentes no mesmo registro) e explicação
+  de MCAR, MAR e MNAR.
+- **Dashboard** com os indicadores da base, o DQS, as variáveis por natureza e os
+  principais problemas.
+- Base de vendas fictícias com problemas de consistência plantados (variantes de caixa,
+  espaços extras, datas em outro formato).
+- Decisão 0008, que registra o uso do Altair nos gráficos (v0.3).
+
 ## [0.3.0] — Estatística descritiva e EDA
 
 ### Adicionado

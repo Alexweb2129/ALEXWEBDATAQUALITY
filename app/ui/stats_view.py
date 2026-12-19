@@ -171,7 +171,7 @@ def frequency_frame(table: FrequencyTable, cumulative: bool) -> pd.DataFrame:
 # --- Gráficos ------------------------------------------------------------------------------
 
 
-def _style(chart: alt.Chart) -> alt.Chart:
+def style_chart(chart: alt.Chart) -> alt.Chart:
     return (
         chart.properties(height=CHART_HEIGHT)
         .configure(background="transparent")
@@ -202,7 +202,7 @@ def histogram_chart(h: Histogram, title: str) -> alt.Chart:
             ],
         )
     )
-    return _style(chart)
+    return style_chart(chart)
 
 
 def boxplot_chart(b: BoxplotStats, title: str) -> alt.Chart:
@@ -248,7 +248,7 @@ def boxplot_chart(b: BoxplotStats, title: str) -> alt.Chart:
                 tooltip=[alt.Tooltip("valor:Q", title="Potencial valor atípico")],
             )
         )
-    return _style(alt.layer(*layers)).properties(height=140)
+    return style_chart(alt.layer(*layers)).properties(height=140)
 
 
 def bar_chart(table: FrequencyTable, ordered: bool) -> alt.Chart:
@@ -268,7 +268,7 @@ def bar_chart(table: FrequencyTable, ordered: bool) -> alt.Chart:
         )
     )
     height = max(CHART_HEIGHT // 2, 34 * len(data))
-    return _style(chart).properties(height=height)
+    return style_chart(chart).properties(height=height)
 
 
 def time_chart(t: TimeCounts) -> alt.Chart:
@@ -284,7 +284,7 @@ def time_chart(t: TimeCounts) -> alt.Chart:
             ],
         )
     )
-    return _style(chart)
+    return style_chart(chart)
 
 
 # --- Blocos de tela ------------------------------------------------------------------------

@@ -67,3 +67,22 @@ def test_sales_schema():
     assert schema["pago"].stat_kind is StatKind.BINARY
     assert schema["data_pedido"].stat_kind is StatKind.TEMPORAL
     assert isinstance(load_file("v.csv", factory()).data, pd.DataFrame)
+
+
+def test_quality_finds_exactly_the_planted_issues():
+    from alexweb_core.quality import DATE_FORMAT, VARIANT, WHITESPACE, assess_quality
+
+    _, factory = SAMPLE_DATASETS["vendas_ficticias.csv"]
+    data = load_file("vendas_ficticias.csv", factory()).data
+    schema = infer_schema(data)
+    report = assess_quality(data, schema, convert(data, schema))
+    assert report.dimensions["unicidade"].affected == SALES_ISSUES["registros_duplicados"]
+    assert report.dimensions["validade"].affected == SALES_ISSUES["data_inexistente"]
+    counts = report.consistency.counts.set_index(["coluna", "verificacao"])["celulas"]
+    assert counts["canal", VARIANT] == SALES_ISSUES["variantes_de_caixa"]
+    assert counts["uf", WHITESPACE] == SALES_ISSUES["espacos_extras"]
+    assert counts["data_pedido", DATE_FORMAT] == SALES_ISSUES["data_em_outro_formato"]
+    assert report.dimensions["consistencia"].affected == 9
+    missing = report.missing.by_column.set_index("coluna")["ausentes"]
+    assert missing["uf"] == SALES_ISSUES["ausentes_uf"]
+    assert missing["satisfacao"] == SALES_ISSUES["ausentes_satisfacao"]

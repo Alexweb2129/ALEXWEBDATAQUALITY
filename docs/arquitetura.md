@@ -39,15 +39,16 @@ A regra é verificada automaticamente por `tests/test_architecture.py`.
 
 ## Módulos previstos do núcleo
 
-Criados à medida que cada versão precisar deles (ver `roteiro.md`):
+Criados à medida que cada versão precisar deles (ver `roteiro.md`). Os gráficos são
+desenhados na interface com Altair, a partir de dados calculados no núcleo (decisão 0008).
 
 | Módulo | Responsabilidade | Versão |
 |---|---|---|
 | `ingestion` ✅ | Leitura de CSV/XLSX, codificação, separador, limites | v0.1 |
 | `schema` ✅ | Tipos computacionais, formatos brasileiros, classificação estatística | v0.2 |
-| `stats` | Estatística descritiva, frequências, quantis, forma | v0.3 |
-| `viz` | Construtores de figuras Plotly com o tema AlexWeb | v0.3 |
-| `quality` | Dimensões de qualidade e Data Quality Score | v0.4 |
+| `stats` ✅ | Estatística descritiva, frequências, quantis, forma, dados dos gráficos | v0.3 |
+| `datasets` ✅ | Bases de exemplo (Anscombe, vendas fictícias com problemas conhecidos) | v0.3 |
+| `quality` ✅ | Dimensões de qualidade, padrões de ausência e Data Quality Score | v0.4 |
 | `validation` | Motor e catálogo de regras de validação | v0.5 |
 | `outliers` | IQR, z-score e z-score robusto | v0.6 |
 | `relationships` | Covariância, Pearson e Spearman | v0.6 |
