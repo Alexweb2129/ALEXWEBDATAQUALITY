@@ -138,9 +138,8 @@ def _findings(
         if row.ocorrencias:
             count = _count(row.ocorrencias, "valor não conforme", "valores não conformes")
             text = f"{count} com a regra “{row.regra}”"
-            found.append(
-                Finding("Validade", row.coluna, text, row.ocorrencias, row.ocorrencias / n)
-            )
+            share = row.ocorrencias / n
+            found.append(Finding("Validade", row.coluna, text, row.ocorrencias, share, row.critica))
 
     found.sort(key=lambda f: (not f.critical, -f.count))
     return found[:MAX_FINDINGS]
@@ -160,7 +159,7 @@ def assess_quality(
         schema: esquema da base (tipos e natureza das colunas).
         typed: base convertida, com a máscara de valores não conformes.
         config: colunas opcionais, chave e pesos.
-        rules: resultados de regras de validação do usuário (v0.5).
+        rules: resultados das regras de validação do usuário.
     """
     config = config or QualityConfig()
     complete = completeness(data, config.optional_columns)

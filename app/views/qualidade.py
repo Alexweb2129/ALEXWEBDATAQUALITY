@@ -233,9 +233,11 @@ with consistent_tab:
 
 with valid_tab:
     st.caption(
-        "Nesta versão, a regra verificada é o **tipo de cada coluna** definido no esquema. "
-        "Regras do usuário (intervalos, listas de valores, CPF/CNPJ) chegam na v0.5."
+        "O **tipo de cada coluna**, definido no esquema, é verificado sempre. As regras do "
+        "usuário (intervalos, listas de valores, CPF/CNPJ) são definidas na Validação de "
+        "Dados. Uma célula que viola mais de uma regra conta uma vez na nota."
     )
+    st.page_link("views/validacao.py", label="Definir regras", icon=":material/rule:")
     by_column = report.validity.by_column
     problems = by_column[by_column["nao_conformes"] > 0]
     if problems.empty:
@@ -244,6 +246,7 @@ with valid_tab:
             icon=":material/check_circle:",
         )
     else:
+        st.markdown("**Não conformes com o tipo**")
         st.dataframe(
             pd.DataFrame(
                 {
@@ -254,6 +257,20 @@ with valid_tab:
                         ", ".join(f"“{v}”" for v in schema[c].nonconforming_examples)
                         for c in problems["coluna"]
                     ],
+                }
+            ),
+            hide_index=True,
+            width="stretch",
+        )
+    by_rule = report.validity.by_rule
+    if not by_rule.empty:
+        st.markdown("**Regras do usuário**")
+        st.dataframe(
+            pd.DataFrame(
+                {
+                    "Regra": by_rule["regra"],
+                    "Ocorrências": by_rule["ocorrencias"].map(fmt_int),
+                    "Alerta": by_rule["critica"].map({True: "sim", False: "não"}),
                 }
             ),
             hide_index=True,

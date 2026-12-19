@@ -86,3 +86,18 @@ def test_quality_finds_exactly_the_planted_issues():
     missing = report.missing.by_column.set_index("coluna")["ausentes"]
     assert missing["uf"] == SALES_ISSUES["ausentes_uf"]
     assert missing["satisfacao"] == SALES_ISSUES["ausentes_satisfacao"]
+
+
+def test_rules_find_exactly_the_planted_issues():
+    from datetime import date
+
+    from alexweb_core.validation import Rule, RuleKind, evaluate_rules
+
+    _, factory = SAMPLE_DATASETS["vendas_ficticias.csv"]
+    data = load_file("vendas_ficticias.csv", factory()).data
+    schema = infer_schema(data)
+    typed = convert(data, schema)
+    rules = [Rule(RuleKind.CPF, "cliente_cpf"), Rule(RuleKind.NON_NEGATIVE, "quantidade")]
+    cpf, quantity = evaluate_rules(rules, data, typed, schema, date(2026, 12, 19))
+    assert cpf.count == SALES_ISSUES["cpf_invalido"]
+    assert quantity.count == SALES_ISSUES["quantidade_negativa"]

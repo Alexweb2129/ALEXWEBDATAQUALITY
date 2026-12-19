@@ -256,15 +256,17 @@ def consistency(
 
 @dataclass(frozen=True)
 class RuleOutcome:
-    """Resultado de uma regra de validação sobre uma coluna (as regras chegam na v0.5).
+    """Resultado de uma regra de validação sobre uma coluna.
 
     Attributes:
         violated: máscara dos registros que não atendem à regra.
+        critical: severidade alta (gera alerta; não altera a nota).
     """
 
     name: str
     column: str
     violated: pd.Series
+    critical: bool = False
 
 
 @dataclass(frozen=True)
@@ -272,7 +274,7 @@ class ValidityDetail:
     """Células não conformes por coluna e por regra."""
 
     by_column: pd.DataFrame  # coluna, tipo, nao_conformes
-    by_rule: pd.DataFrame  # regra, coluna, ocorrencias
+    by_rule: pd.DataFrame  # regra, coluna, ocorrencias, critica
     flags: pd.DataFrame = field(repr=False)
 
 
@@ -296,7 +298,12 @@ def validity(
         violated &= filled[rule.column]
         flags[rule.column] |= violated
         by_rule.append(
-            {"regra": rule.name, "coluna": rule.column, "ocorrencias": int(violated.sum())}
+            {
+                "regra": rule.name,
+                "coluna": rule.column,
+                "ocorrencias": int(violated.sum()),
+                "critica": rule.critical,
+            }
         )
     by_column = pd.DataFrame(
         {
@@ -306,7 +313,9 @@ def validity(
         }
     )
     detail = ValidityDetail(
-        by_column, pd.DataFrame(by_rule, columns=["regra", "coluna", "ocorrencias"]), flags
+        by_column,
+        pd.DataFrame(by_rule, columns=["regra", "coluna", "ocorrencias", "critica"]),
+        flags,
     )
     evaluated = int(filled.to_numpy().sum())
     if evaluated == 0:

@@ -71,8 +71,8 @@ Verificações automáticas, sem regras do usuário:
 - O **tipo de cada coluna**, confirmado no esquema, é uma regra que vale para toda
   célula preenchida. Por isso a Validade é avaliável sempre que há células preenchidas, e
   a tela informa "regras do usuário: 0" quando só o esquema foi verificado.
-- A partir da v0.5, regras do usuário (intervalos, listas de valores, formatos) somam-se
-  ao tipo. **Regras sobrepostas** não inflam a nota: a contagem é por célula (uma célula
+- As regras do usuário (intervalos, listas de valores, formatos, CPF/CNPJ/CEP;
+  ver `validacao.md`) somam-se ao tipo. **Regras sobrepostas** não inflam a nota: a contagem é por célula (uma célula
   que viola "≥ 0" e "entre 0 e 100" conta uma vez); as ocorrências de cada regra são
   informadas à parte.
 - A **severidade não entra na fórmula**. Pesos de severidade e tetos são arbitrários e
@@ -113,7 +113,7 @@ Base com 5 registros; a chave é `id`.
 
 **DQS = 100 × (0,8667 + 0,8 + 0,5 + 1) / 4 = 79,2**, cobertura 4/4.
 
-**Com a regra do usuário "valor ≥ 0" (v0.5):** −30 viola → V = 12/13 = 0,9231 e
+**Com a regra do usuário "valor ≥ 0":** −30 viola → V = 12/13 = 0,9231 e
 **DQS = 100 × (0,8667 + 0,8 + 0,5 + 0,9231) / 4 = 77,2**.
 
 **Depois de um tratamento** (v0.7): aparar espaços, padronizar a caixa e imputar o

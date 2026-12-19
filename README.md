@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Alexweb2129/ALEXWEBDATAQUALITY/actions/workflows/ci.yml/badge.svg)](https://github.com/Alexweb2129/ALEXWEBDATAQUALITY/actions/workflows/ci.yml)
 ![Python 3.12 | 3.14](https://img.shields.io/badge/python-3.12%20%7C%203.14-blue)
-![Versão 0.4.0](https://img.shields.io/badge/vers%C3%A3o-0.4.0-FFC727)
+![Versão 0.5.0](https://img.shields.io/badge/vers%C3%A3o-0.5.0-FFC727)
 
 **Diagnóstico, exploração estatística e avaliação da qualidade de bases de dados
 tabulares, com atenção especial aos formatos brasileiros.**
@@ -58,6 +58,14 @@ pequenas, cada uma testada e documentada.
   "site"/"SITE", datas em formatos misturados e padrões de ausência.
 - Dashboard com os indicadores da base e os principais problemas.
 
+**Regras de validação (v0.5)**
+- Intervalos, não negativo, valores permitidos, formatos (e-mail, telefone, UF),
+  datas não futuras e CPF, CNPJ (inclusive o novo **CNPJ alfanumérico**) e CEP.
+- Severidade, ocorrências, exemplos e sugestão de tratamento para cada regra.
+- Regras sugeridas a partir dos dados, adotadas só com a escolha do usuário, e
+  conjuntos de regras salvos em JSON para reaplicar em outra base.
+- As regras alimentam a dimensão Validade do DQS, sem contar duas vezes a mesma célula.
+
 | Importação | Dashboard |
 |---|---|
 | ![Importação com detecção de codificação, separador e valores ausentes](docs/img/importacao.png) | ![Visão geral do roteiro no Dashboard](docs/img/dashboard.png) |
@@ -66,7 +74,6 @@ pequenas, cada uma testada e documentada.
 
 | Versão | Conteúdo |
 |---|---|
-| v0.5 | Regras de validação com severidade (incluindo dígitos de CPF/CNPJ) |
 | v0.6 | Outliers (IQR, z-score, MAD) e correlações (Pearson, Spearman) |
 | v0.7 | Tratamento rastreável, com histórico e desfazer |
 | v0.8 | Exportação segura e relatório HTML |
@@ -125,6 +132,7 @@ ruff check . && ruff format --check .
 - [Metodologia do esquema](docs/metodologia/esquema.md)
 - [Metodologia da estatística descritiva](docs/metodologia/estatistica.md)
 - [Metodologia da qualidade e do DQS](docs/metodologia/dqs.md)
+- [Metodologia das regras de validação](docs/metodologia/validacao.md)
 - [Roteiro, critérios de aceite e convenções de cálculo](docs/roteiro.md)
 - [Decisões registradas](docs/decisoes/)
 - [Histórico de versões](CHANGELOG.md)

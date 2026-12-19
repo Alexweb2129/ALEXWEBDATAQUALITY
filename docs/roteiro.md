@@ -47,7 +47,7 @@ Completude, unicidade, consistência, validade de esquema, padrões de ausência
 - Os exemplos de cálculo manual do DQS batem exatamente.
 - Base vazia resulta em "não calculável"; a cobertura e os motivos são exibidos.
 
-### v0.5 — Regras de validação
+### v0.5 — Regras de validação ✅
 Intervalo, não negativo, valores permitidos, formato, datas válidas e não futuras,
 CPF/CNPJ/CEP estruturais, severidade.
 - Cada regra tem testes positivos e negativos.
@@ -95,5 +95,5 @@ desempenho, documentação final e publicação gratuita.
 | Datas | Dia primeiro (padrão brasileiro); datas ambíguas geram pergunta |
 
 Metodologias detalhadas ficam em `docs/metodologia/` (`importacao.md`, `esquema.md`,
-`estatistica.md` e `dqs.md`).
+`estatistica.md`, `dqs.md` e `validacao.md`).
 A metodologia do Data Quality Score está em `docs/metodologia/dqs.md`.

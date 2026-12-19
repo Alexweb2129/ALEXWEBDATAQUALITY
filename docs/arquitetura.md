@@ -49,7 +49,7 @@ desenhados na interface com Altair, a partir de dados calculados no núcleo (dec
 | `stats` ✅ | Estatística descritiva, frequências, quantis, forma, dados dos gráficos | v0.3 |
 | `datasets` ✅ | Bases de exemplo (Anscombe, vendas fictícias com problemas conhecidos) | v0.3 |
 | `quality` ✅ | Dimensões de qualidade, padrões de ausência e Data Quality Score | v0.4 |
-| `validation` | Motor e catálogo de regras de validação | v0.5 |
+| `validation` ✅ | Catálogo declarativo de regras, motor, documentos brasileiros e sugestões | v0.5 |
 | `outliers` | IQR, z-score e z-score robusto | v0.6 |
 | `relationships` | Covariância, Pearson e Spearman | v0.6 |
 | `treatment` | Operações de tratamento, histórico e desfazer | v0.7 |

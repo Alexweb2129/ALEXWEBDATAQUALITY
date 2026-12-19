@@ -3,6 +3,24 @@
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o
 projeto adota o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.5.0] — Regras de validação
+
+### Adicionado
+- Página **Validação de Dados**: regras com severidade, verificados, ocorrências,
+  percentual, situação, exemplos de valores não conformes e sugestão de tratamento.
+- Catálogo: intervalo (números e datas), não negativo, valores permitidos, formato (com
+  formatos prontos), data não futura, CPF, CNPJ e CEP.
+- Validação estrutural de CPF e CNPJ por dígitos verificadores, incluindo o **CNPJ
+  alfanumérico** da Receita Federal (julho de 2026), com o aviso de que estruturalmente
+  válido não significa existente.
+- Regras sugeridas a partir do tipo, do nome e da forma dos valores, adotadas só com a
+  escolha do usuário.
+- Conjuntos de regras em JSON (baixar e carregar), com validação do arquivo e recusa de
+  expressões regulares com repetição aninhada.
+- As regras alimentam a dimensão Validade do DQS; severidade alta gera alerta crítico.
+- Base de vendas fictícias com 2 CPFs de dígito verificador trocado.
+- Metodologia em `docs/metodologia/validacao.md`, com cálculos à mão.
+
 ## [0.4.0] — Qualidade e Data Quality Score
 
 ### Adicionado

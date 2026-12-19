@@ -82,6 +82,7 @@ SALES_ISSUES = {
     "variantes_de_caixa": 4,
     "espacos_extras": 3,
     "data_em_outro_formato": 2,
+    "cpf_invalido": 2,
 }
 """Problemas inseridos na base de vendas, com a quantidade exata de cada um."""
 
@@ -145,6 +146,10 @@ def sales_records(rows: int = SALES_ROWS, seed: int = SALES_SEED) -> list[dict[s
         record = records[next(take)]
         day, month, year = record["data_pedido"].split("/")
         record["data_pedido"] = f"{year}-{month}-{day}"
+    for _ in range(SALES_ISSUES["cpf_invalido"]):  # último dígito verificador trocado
+        record = records[next(take)]
+        last = int(record["cliente_cpf"][-1])
+        record["cliente_cpf"] = record["cliente_cpf"][:-1] + str((last + 1) % 10)
     for _ in range(SALES_ISSUES["registros_duplicados"]):
         records.append(dict(records[next(take)]))
     return records

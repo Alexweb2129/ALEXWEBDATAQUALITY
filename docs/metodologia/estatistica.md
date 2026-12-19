@@ -116,8 +116,11 @@ Disponíveis na Importação, sem dados reais:
 - **Vendas fictícias**: 300 pedidos gerados de forma determinística (semente fixa) e
   3 registros duplicados, com problemas de qualidade conhecidos e em quantidade
   exata: 9 UFs ausentes, 15 satisfações ausentes, 1 data inexistente (31/02/2024),
-  1 quantidade negativa, 2 valores extremos (erros de digitação com zeros a mais).
-  Os CPFs são fictícios, com dígitos verificadores válidos. É a base de teste da
+  1 quantidade negativa, 2 valores extremos (erros de digitação com zeros a mais),
+  4 variantes de caixa no canal, 3 UFs com espaço extra, 2 datas em outro formato e
+  2 CPFs com dígito verificador trocado (lista completa em `SALES_ISSUES`). Os CPFs são
+  fictícios, mas um número com verificadores válidos pode coincidir com um documento
+  real; por isso nunca aparecem junto de nomes ou endereços. É a base de teste da
   avaliação de qualidade (v0.4) e das regras (v0.5).
 
 ## Limitações conhecidas
