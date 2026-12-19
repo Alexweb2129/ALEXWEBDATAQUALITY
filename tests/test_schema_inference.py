@@ -260,3 +260,15 @@ def test_ordinal_requires_category_order():
 def test_override_to_text_keeps_everything_conforming():
     column = evaluate_column(s("1,5", "x"), "x", DataKind.TEXT, StatKind.NOMINAL)
     assert (column.kind, column.stat_kind, column.conformity) == (T, StatKind.NOMINAL, 1.0)
+
+
+def test_integer_sequences_and_two_value_columns():
+    ordered = [str(i) for i in range(1, 13)]
+    assert infer_column(s(*ordered), "n").stat_kind is StatKind.IDENTIFIER
+    # Os mesmos inteiros consecutivos, embaralhados (como x do quarteto de Anscombe),
+    # são medidas: a numeração de linhas aparece em ordem.
+    shuffled = ["10", "8", "13", "9", "11", "14", "6", "4", "12", "7", "5"]
+    assert infer_column(s(*shuffled), "x").stat_kind is StatKind.DISCRETE
+    # Dois códigos vizinhos são categorias; dois valores distantes, quantidades.
+    assert infer_column(s("0", "1", "1", "0"), "flag").stat_kind is StatKind.BINARY
+    assert infer_column(s("8", "8", "8", "19"), "x4").stat_kind is StatKind.DISCRETE

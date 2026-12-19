@@ -19,7 +19,8 @@ dependencies = [
 
 [project.optional-dependencies]
 # Interface web (Streamlit). Nunca importada pelo núcleo.
-app = ["streamlit>=1.50,<2"]
+# altair: gráficos (já instalado pelo Streamlit; declarado porque a interface o importa).
+app = ["streamlit>=1.50,<2", "altair>=5,<7"]
 # Ferramentas de desenvolvimento.
 # openpyxl: geração dos arquivos de teste em Excel (volta ao núcleo na exportação, v0.8).
 dev = ["pytest>=8", "ruff>=0.6", "openpyxl>=3.1"]

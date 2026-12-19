@@ -201,7 +201,10 @@ ROADMAP: tuple[Milestone, ...] = (
         True,
     ),
     Milestone(
-        "v0.3", "Estatística e EDA", "Estatística descritiva, frequências e gráficos exploratórios."
+        "v0.3",
+        "Estatística e EDA",
+        "Estatística descritiva, frequências e gráficos exploratórios.",
+        True,
     ),
     Milestone("v0.4", "Qualidade e DQS", "Dimensões de qualidade, Data Quality Score e Dashboard."),
     Milestone("v0.5", "Regras", "Motor de validação com catálogo de regras e severidade."),

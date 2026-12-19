@@ -5,6 +5,7 @@ import hashlib
 import streamlit as st
 
 from alexweb_core.config import DEFAULT_LIMITS, DEFAULT_MISSING_TOKENS
+from alexweb_core.datasets import SAMPLE_DATASETS
 from alexweb_core.ingestion import (
     DELIMITER_LABELS,
     ENCODING_LABELS,
@@ -23,6 +24,7 @@ from ui.registry import page_by_key
 from ui.state import get_dataset, set_dataset
 
 AUTOMATIC = "auto"
+_SAMPLE_KEY = "_sample_file"
 
 
 def _read_options(file_format: FileFormat, data: bytes, file_key: str) -> ImportOptions:
@@ -163,9 +165,28 @@ st.caption(
     "Evite enviar dados pessoais ou confidenciais."
 )
 
+with st.expander("Sem um arquivo à mão? Use uma base de exemplo", icon=":material/science:"):
+    st.caption(
+        "Bases geradas pelo próprio aplicativo, sem dados reais. A de vendas tem problemas "
+        "de qualidade conhecidos (ausentes, data inexistente, valores extremos, duplicatas)."
+    )
+    sample = st.selectbox(
+        "Base de exemplo",
+        list(SAMPLE_DATASETS),
+        format_func=lambda name: SAMPLE_DATASETS[name][0],
+    )
+    if st.button("Abrir exemplo", icon=":material/folder_open:"):
+        st.session_state[_SAMPLE_KEY] = (sample, SAMPLE_DATASETS[sample][1]())
+
 active = get_dataset()
 
-if uploaded is None:
+if uploaded is not None:
+    st.session_state.pop(_SAMPLE_KEY, None)
+    source = (uploaded.name, uploaded.getvalue())
+else:
+    source = st.session_state.get(_SAMPLE_KEY)
+
+if source is None:
     if active:
         st.info(
             f"Base ativa: **{active.file_name}** ({fmt_int(active.n_rows)} registros, "
@@ -173,14 +194,16 @@ if uploaded is None:
         )
     st.stop()
 
-data = uploaded.getvalue()
+file_name, data = source
 file_key = hashlib.sha256(data).hexdigest()[:16]
+if uploaded is None:
+    st.info(f"Base de exemplo: **{file_name}**.", icon=":material/science:")
 
 try:
-    file_format = detect_format(uploaded.name, data)
+    file_format = detect_format(file_name, data)
     options = _read_options(file_format, data, file_key)
     with st.spinner("Lendo o arquivo..."):
-        result = _load_cached(uploaded.name, data, options, f"{file_key}:{options!r}")
+        result = _load_cached(file_name, data, options, f"{file_key}:{options!r}")
 except IngestionError as error:
     st.error(error.message, icon=":material/error:")
     st.stop()

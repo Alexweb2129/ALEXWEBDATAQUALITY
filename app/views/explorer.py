@@ -1,11 +1,12 @@
-"""Data Explorer: esquema da base (v0.2) e, na v0.3, perfil individual das colunas."""
+"""Data Explorer: esquema da base e perfil individual de cada coluna."""
 
 import streamlit as st
 
 from ui.layout import page_header
 from ui.registry import page_by_key
 from ui.schema_view import schema_editor, typed_preview
-from ui.state import get_dataset, get_schema
+from ui.state import get_dataset, get_profiles, get_schema, is_schema_confirmed
+from ui.stats_view import column_view, schema_notice
 
 page = page_by_key("explorer")
 page_header(page)
@@ -25,8 +26,9 @@ with schema_tab:
 with typed_tab:
     typed_preview(schema)
 with profile_tab:
-    st.info(
-        "O perfil individual de cada coluna, com histogramas, boxplots e frequências, "
-        "chega na versão **v0.3**.",
-        icon=":material/construction:",
-    )
+    schema_notice(is_schema_confirmed())
+    names = list(dataset.data.columns)
+    chosen = st.selectbox("Coluna", names, key="explorer_profile_column")
+    with st.spinner("Calculando o perfil..."):
+        profiles = get_profiles()
+    column_view(profiles[chosen])

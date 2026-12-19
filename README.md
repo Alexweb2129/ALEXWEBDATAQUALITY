@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Alexweb2129/ALEXWEBDATAQUALITY/actions/workflows/ci.yml/badge.svg)](https://github.com/Alexweb2129/ALEXWEBDATAQUALITY/actions/workflows/ci.yml)
 ![Python 3.12 | 3.14](https://img.shields.io/badge/python-3.12%20%7C%203.14-blue)
-![Versão 0.2.3](https://img.shields.io/badge/vers%C3%A3o-0.2.3-FFC727)
+![Versão 0.3.0](https://img.shields.io/badge/vers%C3%A3o-0.3.0-FFC727)
 
 **Diagnóstico, exploração estatística e avaliação da qualidade de bases de dados
 tabulares, com atenção especial aos formatos brasileiros.**
@@ -39,6 +39,15 @@ pequenas, cada uma testada e documentada.
 - Pergunta ao usuário quando a leitura é ambígua (`03/04/2024` é 3 de abril ou 4 de
   março?) e permite corrigir qualquer classificação.
 
+**Estatística descritiva (v0.3)**
+- Média, mediana, modas, variâncias amostral e populacional, quartis, percentis, CV,
+  assimetria e curtose, com as convenções do Excel (`QUARTIL.INC`, `VAR.A`).
+- Histogramas, boxplots com **potenciais valores atípicos**, frequências e séries por
+  período, escolhidos conforme a natureza de cada variável.
+- Medidas que não se aplicam aparecem como "—", com o motivo; o n válido é sempre exibido.
+- Bases de exemplo prontas: quarteto de Anscombe e vendas fictícias com problemas de
+  qualidade conhecidos.
+
 | Importação | Dashboard |
 |---|---|
 | ![Importação com detecção de codificação, separador e valores ausentes](docs/img/importacao.png) | ![Visão geral do roteiro no Dashboard](docs/img/dashboard.png) |
@@ -47,7 +56,6 @@ pequenas, cada uma testada e documentada.
 
 | Versão | Conteúdo |
 |---|---|
-| v0.3 | Estatística descritiva, frequências, histogramas e boxplots |
 | v0.4 | Dimensões de qualidade e **Data Quality Score** com metodologia própria |
 | v0.5 | Regras de validação com severidade (incluindo dígitos de CPF/CNPJ) |
 | v0.6 | Outliers (IQR, z-score, MAD) e correlações (Pearson, Spearman) |
@@ -106,6 +114,7 @@ ruff check . && ruff format --check .
 - [Arquitetura](docs/arquitetura.md)
 - [Metodologia da importação](docs/metodologia/importacao.md)
 - [Metodologia do esquema](docs/metodologia/esquema.md)
+- [Metodologia da estatística descritiva](docs/metodologia/estatistica.md)
 - [Roteiro, critérios de aceite e convenções de cálculo](docs/roteiro.md)
 - [Decisões registradas](docs/decisoes/)
 - [Histórico de versões](CHANGELOG.md)

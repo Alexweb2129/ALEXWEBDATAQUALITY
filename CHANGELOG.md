@@ -3,6 +3,32 @@
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o
 projeto adota o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.3.0] — Estatística descritiva e EDA
+
+### Adicionado
+- Página **Estatística Descritiva**: visão geral das variáveis quantitativas (n válido,
+  ausentes, não conformes, média, mediana, desvio-padrão, quartis, CV, assimetria e
+  curtose) e detalhe de cada variável, com variância populacional e percentis.
+- Variáveis qualitativas: tabela de frequências, gráfico de barras e moda; nas ordinais,
+  percentual acumulado e categoria mediana.
+- Variáveis temporais: período coberto e registros por dia, mês ou ano.
+- Aba **Perfil das colunas** no Data Explorer, com a análise adequada à natureza de cada
+  coluna.
+- Histograma (Freedman–Diaconis, Sturges ou uma barra por inteiro) e boxplot com cercas
+  de Tukey e **potenciais valores atípicos**, nunca removidos.
+- Medidas não aplicáveis exibidas como "—", com o motivo.
+- Bases de exemplo na Importação: quarteto de Anscombe e vendas fictícias com problemas
+  de qualidade conhecidos.
+- Metodologia em `docs/metodologia/estatistica.md`, com exemplo calculado à mão.
+- Testes com valores-ouro calculados à mão (tolerância 1e-9).
+- `altair` declarado como dependência da interface (já era instalado pelo Streamlit).
+
+### Alterado
+- Inteiros consecutivos só são sugeridos como identificador quando aparecem em ordem
+  (uma permutação embaralhada é uma medida, como os x do quarteto de Anscombe).
+- Inteiros com dois valores só são sugeridos como binários quando os valores são
+  vizinhos (0/1, 1/2); valores distantes continuam quantitativos.
+
 ## [0.2.3] — Python 3.14 e atualização da publicação
 
 ### Corrigido

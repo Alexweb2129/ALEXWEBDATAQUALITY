@@ -32,12 +32,15 @@ discreta, contínua, temporal, identificador, binária, texto livre, constante) 
 - Datas ambíguas geram pergunta ao usuário.
 - Qualquer tipo pode ser corrigido pelo usuário e a mudança se propaga.
 
-### v0.3 — Estatística descritiva e EDA
+### v0.3 — Estatística descritiva e EDA ✅
 Medidas de tendência, dispersão, posição e forma; frequências; histogramas, boxplots e
 gráficos de categorias; bases de referência e gerador de bases sintéticas.
 - Todas as estatísticas batem com valores calculados à mão (tolerância 1e-9) e com as
   funções `.INC` do Excel.
 - Casos não aplicáveis aparecem com o motivo; o n válido é sempre exibido.
+- Entregue: bases de referência (Anscombe) e um gerador determinístico de vendas
+  fictícias com problemas conhecidos. Gerar bases sob medida pela interface fica para
+  quando a avaliação de qualidade precisar (v0.4 em diante).
 
 ### v0.4 — Qualidade e Data Quality Score
 Completude, unicidade, consistência, validade de esquema, padrões de ausência, DQS e Dashboard.
@@ -84,13 +87,14 @@ desempenho, documentação final e publicação gratuita.
 | Coeficiente de variação | Apenas quando todos os valores são positivos |
 | Assimetria | Fisher–Pearson ajustada (G1), n ≥ 3 |
 | Curtose | De excesso (normal = 0), ajustada (G2), n ≥ 4 |
-| Histogramas | Regra de Freedman–Diaconis; Sturges quando IQR = 0 |
+| Histogramas | Regra de Freedman–Diaconis; Sturges quando IQR = 0; uma barra por valor em inteiros com até 30 valores distintos |
 | Outliers (IQR) | Fora de [Q1 − 1,5·IQR ; Q3 + 1,5·IQR]; aviso quando IQR = 0 |
 | Outliers (z-score) | \|z\| > 3 com desvio amostral; inaplicável para n ≤ 10 ou desvio zero |
 | Outliers (robusto) | \|0,6745·(x − mediana)/MAD\| > 3,5; inaplicável quando MAD = 0 |
 | Correlação | Exclusão par a par, n por par; "indefinida" para n < 3 ou coluna constante |
 | Datas | Dia primeiro (padrão brasileiro); datas ambíguas geram pergunta |
 
-Metodologias detalhadas ficam em `docs/metodologia/` (importação: `importacao.md`).
+Metodologias detalhadas ficam em `docs/metodologia/` (`importacao.md`, `esquema.md` e
+`estatistica.md`).
 A metodologia completa do Data Quality Score será documentada em `docs/metodologia/dqs.md`
 na versão v0.4.

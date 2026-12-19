@@ -1,0 +1,69 @@
+"""Bases de exemplo: Anscombe (valores publicados) e vendas fictícias (problemas conhecidos)."""
+
+import pandas as pd
+import pytest
+
+from alexweb_core.datasets import (
+    SALES_ISSUES,
+    SALES_ROWS,
+    SAMPLE_DATASETS,
+    anscombe_quartet,
+    sales_records,
+)
+from alexweb_core.ingestion import load_file
+from alexweb_core.schema import StatKind, convert, infer_schema
+from alexweb_core.stats import describe_numeric
+
+
+def test_anscombe_same_summary_statistics():
+    # Anscombe (1973): em todos os grupos, média de x = 9 e variância amostral de x = 11
+    # (exatos); média de y ≈ 7,50 e variância de y ≈ 4,12.
+    data = anscombe_quartet()
+    for i in range(1, 5):
+        x, y = describe_numeric(data[f"x{i}"]), describe_numeric(data[f"y{i}"])
+        assert x.mean.value == 9
+        assert x.variance.value == pytest.approx(11)
+        assert y.mean.value == pytest.approx(7.50, abs=0.01)
+        assert y.variance.value == pytest.approx(4.12, abs=0.01)
+
+
+def test_anscombe_csv_is_inferred_as_quantitative():
+    _, factory = SAMPLE_DATASETS["quarteto_de_anscombe.csv"]
+    schema = infer_schema(load_file("quarteto_de_anscombe.csv", factory()).data)
+    for i in range(1, 5):
+        assert schema[f"x{i}"].stat_kind is StatKind.DISCRETE
+        assert schema[f"y{i}"].stat_kind is StatKind.CONTINUOUS
+
+
+def test_sales_records_are_deterministic():
+    assert sales_records() == sales_records()
+    assert sales_records(seed=1) != sales_records()
+
+
+def test_sales_known_issues():
+    _, factory = SAMPLE_DATASETS["vendas_ficticias.csv"]
+    data = load_file("vendas_ficticias.csv", factory()).data
+    assert len(data) == SALES_ROWS + SALES_ISSUES["registros_duplicados"]
+    assert int(data.duplicated().sum()) == SALES_ISSUES["registros_duplicados"]
+
+    schema = infer_schema(data)
+    typed = convert(data, schema)
+    assert int(typed.nonconforming["data_pedido"].sum()) == 1  # 31/02/2024
+    assert (typed.data["quantidade"] < 0).sum() == 1
+    assert (typed.data["valor_total"] >= 250_000).sum() == 2
+    # Linhas duplicadas podem repetir um ausente; contamos só nos registros originais.
+    original = data.iloc[:SALES_ROWS]
+    assert int(original["uf"].isna().sum()) == SALES_ISSUES["ausentes_uf"]
+    assert int(original["satisfacao"].isna().sum()) == SALES_ISSUES["ausentes_satisfacao"]
+
+
+def test_sales_schema():
+    _, factory = SAMPLE_DATASETS["vendas_ficticias.csv"]
+    schema = infer_schema(load_file("vendas_ficticias.csv", factory()).data)
+    assert schema["id_pedido"].stat_kind is StatKind.IDENTIFIER
+    assert schema["cliente_cpf"].stat_kind is StatKind.IDENTIFIER
+    assert schema["quantidade"].stat_kind is StatKind.DISCRETE
+    assert schema["valor_total"].stat_kind is StatKind.CONTINUOUS
+    assert schema["pago"].stat_kind is StatKind.BINARY
+    assert schema["data_pedido"].stat_kind is StatKind.TEMPORAL
+    assert isinstance(load_file("v.csv", factory()).data, pd.DataFrame)

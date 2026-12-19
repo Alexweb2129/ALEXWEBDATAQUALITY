@@ -314,10 +314,15 @@ def _classify(
             n_valid >= MIN_ROWS_FOR_UNIQUENESS
             and n_distinct == n_valid
             and numbers.max() - numbers.min() + 1 == n_distinct
+            and (numbers.is_monotonic_increasing or numbers.is_monotonic_decreasing)
         ):
-            return StatKind.IDENTIFIER, "sequência de inteiros consecutivos, sem repetição"
-        if n_distinct == 2:
-            return StatKind.BINARY, "apenas dois valores distintos"
+            # Exige ordem: uma permutação embaralhada (ex.: x do quarteto de Anscombe)
+            # costuma ser uma medida, não a numeração das linhas.
+            return StatKind.IDENTIFIER, "sequência ordenada de inteiros consecutivos, sem repetição"
+        if n_distinct == 2 and numbers.max() - numbers.min() == 1:
+            # Dois códigos vizinhos (0/1, 1/2) indicam categorias; valores distantes
+            # (ex.: 8 e 19) continuam sendo quantidades.
+            return StatKind.BINARY, "apenas dois valores distintos e vizinhos"
         if name_hint:
             return StatKind.NOMINAL, f"códigos numéricos que representam categorias ({unique_text})"
         return StatKind.DISCRETE, f"quantidades inteiras ({unique_text})"

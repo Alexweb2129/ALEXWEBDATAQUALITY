@@ -8,11 +8,13 @@ import streamlit as st
 
 from alexweb_core.ingestion import FileFormat, ImportResult
 from alexweb_core.schema import DatasetSchema, NumberFormat, TypedDataset, convert, infer_schema
+from alexweb_core.stats import ColumnProfile, profile_column
 
 _DATASET_KEY = "dataset"
 _SCHEMA_KEY = "schema"
 _SCHEMA_VERSION_KEY = "schema_version"
 _TYPED_KEY = "_typed_cache"
+_PROFILES_KEY = "_profiles_cache"
 
 
 def get_dataset() -> ImportResult | None:
@@ -33,7 +35,7 @@ def clear_dataset() -> None:
 
 
 def _clear_schema() -> None:
-    for key in (_SCHEMA_KEY, _TYPED_KEY):
+    for key in (_SCHEMA_KEY, _TYPED_KEY, _PROFILES_KEY):
         st.session_state.pop(key, None)
     st.session_state[_SCHEMA_VERSION_KEY] = st.session_state.get(_SCHEMA_VERSION_KEY, 0) + 1
 
@@ -61,6 +63,7 @@ def set_schema(schema: DatasetSchema) -> None:
     """Substitui o esquema da base ativa."""
     st.session_state[_SCHEMA_KEY] = schema
     st.session_state.pop(_TYPED_KEY, None)
+    st.session_state.pop(_PROFILES_KEY, None)
     st.session_state[_SCHEMA_VERSION_KEY] = st.session_state.get(_SCHEMA_VERSION_KEY, 0) + 1
 
 
@@ -90,3 +93,20 @@ def is_schema_confirmed() -> bool:
     """Indica se o usuário confirmou o esquema da base ativa."""
     schema = st.session_state.get(_SCHEMA_KEY)
     return schema is not None and schema.confirmed
+
+
+def get_profiles() -> dict[str, ColumnProfile] | None:
+    """Perfil estatístico de cada coluna (calculado uma vez por versão do esquema)."""
+    schema, typed = get_schema(), get_typed()
+    if schema is None or typed is None:
+        return None
+    cached = st.session_state.get(_PROFILES_KEY)
+    if cached is None or cached[0] != schema_version():
+        bad = typed.nonconforming_by_column
+        profiles = {
+            column.name: profile_column(typed.data[column.name], column, int(bad[column.name]))
+            for column in schema
+        }
+        cached = (schema_version(), profiles)
+        st.session_state[_PROFILES_KEY] = cached
+    return cached[1]
