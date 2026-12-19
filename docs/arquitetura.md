@@ -46,12 +46,10 @@ desenhados na interface com Altair, a partir de dados calculados no núcleo (dec
 |---|---|---|
 | `ingestion` ✅ | Leitura de CSV/XLSX, codificação, separador, limites | v0.1 |
 | `schema` ✅ | Tipos computacionais, formatos brasileiros, classificação estatística | v0.2 |
-| `stats` ✅ | Estatística descritiva, frequências, quantis, forma, dados dos gráficos | v0.3 |
+| `stats` ✅ | Estatística descritiva, frequências, quantis, forma, dados dos gráficos; potenciais valores atípicos (IQR, z-score, MAD) e correlações (covariância, Pearson, Spearman) | v0.3 e v0.6 |
 | `datasets` ✅ | Bases de exemplo (Anscombe, vendas fictícias com problemas conhecidos) | v0.3 |
 | `quality` ✅ | Dimensões de qualidade, padrões de ausência e Data Quality Score | v0.4 |
 | `validation` ✅ | Catálogo declarativo de regras, motor, documentos brasileiros e sugestões | v0.5 |
-| `outliers` | IQR, z-score e z-score robusto | v0.6 |
-| `relationships` | Covariância, Pearson e Spearman | v0.6 |
 | `treatment` | Operações de tratamento, histórico e desfazer | v0.7 |
 | `export` · `reporting` | Exportação segura e relatório HTML | v0.8 |
 

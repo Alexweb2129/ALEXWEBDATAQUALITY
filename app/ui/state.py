@@ -11,7 +11,13 @@ import streamlit as st
 from alexweb_core.ingestion import FileFormat, ImportResult
 from alexweb_core.quality import QualityConfig, QualityReport, assess_quality
 from alexweb_core.schema import DatasetSchema, NumberFormat, TypedDataset, convert, infer_schema
-from alexweb_core.stats import ColumnProfile, profile_column
+from alexweb_core.stats import (
+    ColumnProfile,
+    CorrelationMatrix,
+    OutlierMethod,
+    correlation_matrix,
+    profile_column,
+)
 from alexweb_core.validation import Rule, RuleResult, evaluate_rules
 
 _DATASET_KEY = "dataset"
@@ -23,6 +29,8 @@ _QUALITY_KEY = "_quality_cache"
 _QUALITY_CONFIG_KEY = "quality_config"
 _RULES_KEY = "validation_rules"
 _RULE_RESULTS_KEY = "_rule_results_cache"
+_THRESHOLDS_KEY = "outlier_thresholds"
+_CORRELATION_KEY = "_correlation_cache"
 
 
 def get_dataset() -> ImportResult | None:
@@ -47,7 +55,14 @@ def clear_dataset() -> None:
 
 
 def _clear_schema() -> None:
-    for key in (_SCHEMA_KEY, _TYPED_KEY, _PROFILES_KEY, _QUALITY_KEY, _RULE_RESULTS_KEY):
+    for key in (
+        _SCHEMA_KEY,
+        _TYPED_KEY,
+        _PROFILES_KEY,
+        _QUALITY_KEY,
+        _RULE_RESULTS_KEY,
+        _CORRELATION_KEY,
+    ):
         st.session_state.pop(key, None)
     st.session_state[_SCHEMA_VERSION_KEY] = st.session_state.get(_SCHEMA_VERSION_KEY, 0) + 1
 
@@ -78,6 +93,7 @@ def set_schema(schema: DatasetSchema) -> None:
     st.session_state.pop(_PROFILES_KEY, None)
     st.session_state.pop(_QUALITY_KEY, None)
     st.session_state.pop(_RULE_RESULTS_KEY, None)
+    st.session_state.pop(_CORRELATION_KEY, None)
     st.session_state[_SCHEMA_VERSION_KEY] = st.session_state.get(_SCHEMA_VERSION_KEY, 0) + 1
 
 
@@ -173,4 +189,33 @@ def get_quality() -> QualityReport | None:
     if cached is None or cached[0] != signature:
         cached = (signature, assess_quality(dataset.data, schema, typed, config, outcomes))
         st.session_state[_QUALITY_KEY] = cached
+    return cached[1]
+
+
+def quantitative_columns() -> list[str]:
+    """Colunas quantitativas com valores válidos, na ordem da base."""
+    profiles = get_profiles() or {}
+    return [name for name, p in profiles.items() if p.numeric is not None and p.n_valid > 0]
+
+
+def get_outlier_thresholds() -> dict[OutlierMethod, float]:
+    """Limiares escolhidos pelo usuário; os padrões são 1,5 (IQR), 3 (z) e 3,5 (MAD)."""
+    defaults = {m: m.default_threshold for m in OutlierMethod}
+    return {**defaults, **st.session_state.get(_THRESHOLDS_KEY, {})}
+
+
+def set_outlier_thresholds(thresholds: dict[OutlierMethod, float]) -> None:
+    st.session_state[_THRESHOLDS_KEY] = dict(thresholds)
+
+
+def get_correlations(columns: tuple[str, ...]) -> CorrelationMatrix | None:
+    """Matrizes de correlação das colunas escolhidas (recalculadas quando mudam)."""
+    typed = get_typed()
+    if typed is None or len(columns) < 2:
+        return None
+    signature = (schema_version(), columns)
+    cached = st.session_state.get(_CORRELATION_KEY)
+    if cached is None or cached[0] != signature:
+        cached = (signature, correlation_matrix(typed.data[list(columns)]))
+        st.session_state[_CORRELATION_KEY] = cached
     return cached[1]

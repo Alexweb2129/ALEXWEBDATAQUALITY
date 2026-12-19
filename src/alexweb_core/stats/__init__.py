@@ -1,5 +1,13 @@
-"""Estatística descritiva e dados dos gráficos exploratórios."""
+"""Estatística descritiva, gráficos exploratórios, valores atípicos e correlações."""
 
+from alexweb_core.stats.correlation import (
+    MAX_MATRIX_COLUMNS,
+    CorrelationMatrix,
+    CorrelationMethod,
+    PairStats,
+    correlation_matrix,
+    pair_stats,
+)
 from alexweb_core.stats.descriptive import (
     PERCENTILES,
     Measure,
@@ -19,9 +27,31 @@ from alexweb_core.stats.distribution import (
     time_counts,
 )
 from alexweb_core.stats.frequencies import OTHERS_LABEL, FrequencyTable, frequency_table
+from alexweb_core.stats.outliers import (
+    OutlierMethod,
+    OutlierResult,
+    check_threshold,
+    compare_methods,
+    detect_outliers,
+    max_abs_zscore,
+    outlier_overview,
+)
 from alexweb_core.stats.profile import ColumnProfile, TextSummary, profile_column
 
 __all__ = [
+    "MAX_MATRIX_COLUMNS",
+    "CorrelationMatrix",
+    "CorrelationMethod",
+    "OutlierMethod",
+    "OutlierResult",
+    "PairStats",
+    "check_threshold",
+    "compare_methods",
+    "correlation_matrix",
+    "detect_outliers",
+    "max_abs_zscore",
+    "outlier_overview",
+    "pair_stats",
     "INTEGER_BARS_RULE",
     "OTHERS_LABEL",
     "PERCENTILES",

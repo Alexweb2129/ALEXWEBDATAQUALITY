@@ -96,7 +96,7 @@ Para conferir no Excel: `MÉDIA`, `VAR.A`, `VAR.P`, `MED`, `QUARTIL.INC`,
 - Caixa de Q1 a Q3 com a mediana; **cercas de Tukey** em Q1 − 1,5·IQR e Q3 + 1,5·IQR.
 - Os bigodes vão até o valor observado mais extremo **dentro** das cercas.
 - Valores fora das cercas são **potenciais valores atípicos**: são contados e
-  desenhados, **nunca removidos**. A investigação (IQR, z-score, MAD) fica na v0.6.
+  desenhados, **nunca removidos**. A investigação (IQR, z-score, MAD) está na página Outliers (`outliers.md`).
 - Com IQR = 0, qualquer valor diferente da mediana fica fora das cercas; a tela avisa
   para interpretar com cautela.
 
@@ -112,7 +112,7 @@ Disponíveis na Importação, sem dados reais:
 - **Quarteto de Anscombe** (Anscombe, 1973): quatro pares (x, y) com médias e
   variâncias praticamente iguais e gráficos completamente diferentes. Em todos os
   grupos, média de x = 9 e variância de x = 11 (exatos); média de y ≈ 7,50. Mostra por que
-  medidas resumo não dispensam os gráficos. A correlação e a dispersão entram na v0.6.
+  medidas resumo não dispensam os gráficos. A correlação e a dispersão estão na página Correlações (`correlacao.md`).
 - **Vendas fictícias**: 300 pedidos gerados de forma determinística (semente fixa) e
   3 registros duplicados, com problemas de qualidade conhecidos e em quantidade
   exata: 9 UFs ausentes, 15 satisfações ausentes, 1 data inexistente (31/02/2024),

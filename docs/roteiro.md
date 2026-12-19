@@ -54,7 +54,7 @@ CPF/CNPJ/CEP estruturais, severidade.
 - Regras sobrepostas não alteram a nota de validade.
 - O aviso "estruturalmente válido não significa existente" é exibido.
 
-### v0.6 — Outliers e correlação
+### v0.6 — Outliers e correlação ✅
 IQR, z-score, z-score robusto (MAD), covariância, Pearson, Spearman, heatmap e dispersão.
 - Resultados batem com valores de referência; avisos de n ≤ 10, IQR = 0 e MAD = 0 funcionam.
 - O n de cada par é exibido; o quarteto de Anscombe é reproduzido.
@@ -95,5 +95,5 @@ desempenho, documentação final e publicação gratuita.
 | Datas | Dia primeiro (padrão brasileiro); datas ambíguas geram pergunta |
 
 Metodologias detalhadas ficam em `docs/metodologia/` (`importacao.md`, `esquema.md`,
-`estatistica.md`, `dqs.md` e `validacao.md`).
+`estatistica.md`, `dqs.md`, `validacao.md`, `outliers.md` e `correlacao.md`).
 A metodologia do Data Quality Score está em `docs/metodologia/dqs.md`.

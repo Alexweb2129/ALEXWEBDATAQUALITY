@@ -3,6 +3,22 @@
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o
 projeto adota o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.6.0] — Outliers e correlação
+
+### Adicionado
+- Página **Outliers**: IQR (Tukey), z-score e z-score robusto (MAD) lado a lado, com
+  limiares ajustáveis, visão geral de todas as variáveis, gráfico com os limites,
+  registros sinalizados com o contexto da linha e comparação dos métodos. Nada é
+  removido.
+- Avisos de não aplicabilidade: z-score com n ≤ 10 (nenhum |z| pode passar de
+  (n − 1)/√n) ou desvio zero, MAD = 0 e IQR = 0.
+- Página **Correlações**: covariância amostral, Pearson e Spearman (postos médios nos
+  empates) com exclusão par a par, n de cada par, mapa de calor, pares de maior
+  associação e gráfico de dispersão; aviso de que correlação não implica causalidade.
+- Quarteto de Anscombe reproduzido nos testes (r = 0,816 nos quatro conjuntos).
+- Metodologias em `docs/metodologia/outliers.md` e `docs/metodologia/correlacao.md`,
+  com cálculos à mão.
+
 ## [0.5.0] — Regras de validação
 
 ### Adicionado

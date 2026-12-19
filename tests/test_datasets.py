@@ -8,11 +8,12 @@ from alexweb_core.datasets import (
     SALES_ROWS,
     SAMPLE_DATASETS,
     anscombe_quartet,
+    sales_csv,
     sales_records,
 )
 from alexweb_core.ingestion import load_file
 from alexweb_core.schema import StatKind, convert, infer_schema
-from alexweb_core.stats import describe_numeric
+from alexweb_core.stats import compare_methods, describe_numeric, pair_stats
 
 
 def test_anscombe_same_summary_statistics():
@@ -101,3 +102,23 @@ def test_rules_find_exactly_the_planted_issues():
     cpf, quantity = evaluate_rules(rules, data, typed, schema, date(2026, 12, 19))
     assert cpf.count == SALES_ISSUES["cpf_invalido"]
     assert quantity.count == SALES_ISSUES["quantidade_negativa"]
+
+
+def test_outlier_methods_flag_the_planted_extremes():
+    # os 2 valores extremos (250.000 e 480.000) são sinalizados pelos três métodos
+    data = load_file("vendas.csv", sales_csv()).data
+    schema = infer_schema(data)
+    values = convert(data, schema).data["valor_total"]
+    for result in compare_methods(values):
+        assert result.applicable, result.method
+        assert {250_000.0, 480_000.0} <= set(result.flagged), result.method
+
+
+def test_extremes_hide_pearson_but_not_spearman():
+    # valor_total = quantidade × preço, mas os 2 extremos plantados dominam as somas de
+    # Pearson (r ≈ 0); Spearman, por postos, mostra a associação (ρ > 0,7)
+    data = load_file("vendas.csv", sales_csv()).data
+    typed = convert(data, infer_schema(data)).data
+    pair = pair_stats(typed["preco_unitario"], typed["valor_total"])
+    assert abs(pair.pearson.value) < 0.05
+    assert pair.spearman.value > 0.7

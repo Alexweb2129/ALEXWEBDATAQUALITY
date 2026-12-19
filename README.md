@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Alexweb2129/ALEXWEBDATAQUALITY/actions/workflows/ci.yml/badge.svg)](https://github.com/Alexweb2129/ALEXWEBDATAQUALITY/actions/workflows/ci.yml)
 ![Python 3.12 | 3.14](https://img.shields.io/badge/python-3.12%20%7C%203.14-blue)
-![Versão 0.5.0](https://img.shields.io/badge/vers%C3%A3o-0.5.0-FFC727)
+![Versão 0.6.0](https://img.shields.io/badge/vers%C3%A3o-0.6.0-FFC727)
 
 **Diagnóstico, exploração estatística e avaliação da qualidade de bases de dados
 tabulares, com atenção especial aos formatos brasileiros.**
@@ -66,6 +66,13 @@ pequenas, cada uma testada e documentada.
   conjuntos de regras salvos em JSON para reaplicar em outra base.
 - As regras alimentam a dimensão Validade do DQS, sem contar duas vezes a mesma célula.
 
+**Outliers e correlações (v0.6)**
+- Potenciais valores atípicos por IQR, z-score e z-score robusto (MAD), lado a lado,
+  com limiares ajustáveis, registros sinalizados e motivo quando um método não se
+  aplica. Nada é removido.
+- Covariância, Pearson e Spearman com exclusão par a par, n de cada par, mapa de calor
+  e gráfico de dispersão. O quarteto de Anscombe é reproduzido (r = 0,816 nos quatro).
+
 | Importação | Dashboard |
 |---|---|
 | ![Importação com detecção de codificação, separador e valores ausentes](docs/img/importacao.png) | ![Visão geral do roteiro no Dashboard](docs/img/dashboard.png) |
@@ -74,7 +81,6 @@ pequenas, cada uma testada e documentada.
 
 | Versão | Conteúdo |
 |---|---|
-| v0.6 | Outliers (IQR, z-score, MAD) e correlações (Pearson, Spearman) |
 | v0.7 | Tratamento rastreável, com histórico e desfazer |
 | v0.8 | Exportação segura e relatório HTML |
 | v1.0 | Consolidação e refinamento |
@@ -133,6 +139,8 @@ ruff check . && ruff format --check .
 - [Metodologia da estatística descritiva](docs/metodologia/estatistica.md)
 - [Metodologia da qualidade e do DQS](docs/metodologia/dqs.md)
 - [Metodologia das regras de validação](docs/metodologia/validacao.md)
+- [Metodologia dos potenciais valores atípicos](docs/metodologia/outliers.md)
+- [Metodologia de covariância e correlação](docs/metodologia/correlacao.md)
 - [Roteiro, critérios de aceite e convenções de cálculo](docs/roteiro.md)
 - [Decisões registradas](docs/decisoes/)
 - [Histórico de versões](CHANGELOG.md)
