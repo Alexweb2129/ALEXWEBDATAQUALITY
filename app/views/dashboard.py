@@ -14,6 +14,7 @@ from ui.state import get_dataset, get_quality, get_schema, is_schema_confirmed
 from ui.stats_view import BAR_COLOR, fmt_pct, schema_notice, style_chart
 
 TOP_FINDINGS = 5
+MANUAL_URL = "https://github.com/Alexweb2129/ALEXWEBDATAQUALITY/blob/main/docs/manual.md"
 
 page = page_by_key("dashboard")
 page_header(page)
@@ -26,6 +27,7 @@ if dataset is None:
         "à mão, use uma das bases de exemplo da Importação."
     )
     st.page_link("views/importacao.py", label="Ir para a Importação", icon=":material/upload_file:")
+    st.page_link(MANUAL_URL, label="Manual de uso: passo a passo", icon=":material/menu_book:")
     roadmap()
     st.stop()
 

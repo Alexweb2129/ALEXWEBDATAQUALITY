@@ -179,11 +179,11 @@ PAGES: tuple[PageSpec, ...] = (
         icon=":material/settings:",
         section="Sistema",
         description="Parâmetros de análise, limites e informações sobre a aplicação.",
-        planned_version="v0.4 em diante",
+        planned_version="v1.0",
         planned_features=(
-            "Pesos do Data Quality Score",
-            "Limiares de detecção de outliers",
-            "Tokens de valores ausentes",
+            "Resumo dos parâmetros em uso, com atalhos para ajustá-los",
+            "Valores ausentes, limites da aplicação e privacidade",
+            "Limpeza da sessão",
         ),
     ),
 )
@@ -236,7 +236,9 @@ ROADMAP: tuple[Milestone, ...] = (
         "Exportação segura e relatório HTML.",
         True,
     ),
-    Milestone("v1.0", "Consolidação", "Refinamento visual, documentação, desempenho e publicação."),
+    Milestone(
+        "v1.0", "Consolidação", "Refinamento visual, documentação, desempenho e publicação.", True
+    ),
 )
 
 

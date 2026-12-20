@@ -101,8 +101,14 @@ def _money(value: float) -> str:
     return f"{value:,.2f}".replace(",", "_").replace(".", ",").replace("_", ".")
 
 
-def sales_records(rows: int = SALES_ROWS, seed: int = SALES_SEED) -> list[dict[str, str]]:
-    """Registros de vendas fictícias, como texto, com os problemas de ``SALES_ISSUES``."""
+def sales_records(
+    rows: int = SALES_ROWS, seed: int = SALES_SEED, issues: bool = True
+) -> list[dict[str, str]]:
+    """Registros de vendas fictícias, como texto, com os problemas de ``SALES_ISSUES``.
+
+    Com ``issues=False``, devolve os mesmos registros antes da inserção dos problemas:
+    comparar as duas versões mostra exatamente onde cada problema foi plantado.
+    """
     rng = random.Random(seed)
     start = dt.date(2024, 1, 1)
     records = []
@@ -125,6 +131,9 @@ def sales_records(rows: int = SALES_ROWS, seed: int = SALES_SEED) -> list[dict[s
                 "observacao": rng.choice(_NOTES) if rng.random() < 0.3 else "",
             }
         )
+
+    if not issues:
+        return records
 
     # Problemas de qualidade, em posições sorteadas sem repetição.
     positions = rng.sample(range(rows), sum(SALES_ISSUES.values()))

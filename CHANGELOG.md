@@ -3,6 +3,30 @@
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o
 projeto adota o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.0.0] — Consolidação
+
+### Adicionado
+- Página **Configurações**: resumo dos parâmetros em uso (pesos do DQS, chave, limiares
+  de outliers, regras e operações) com atalhos para ajustá-los, valores ausentes, limites
+  da aplicação, privacidade e botão para limpar a sessão.
+- **Manual de uso** (`docs/manual.md`), com link no Dashboard e em Configurações.
+- **Taxa de detecção** dos problemas plantados: 840 de 840 (100%) em 20 sementes da base
+  de vendas fictícias (`tests/test_detection.py`), acima do critério de 95%.
+- **Testes de propriedade** (`tests/test_properties.py`): 480 casos aleatórios com
+  sementes fixas conferem invariantes de quartis, variância, outliers (nada removido),
+  correlação (simetria, intervalo e invariância), DQS entre 0 e 100, desfazer exato do
+  tratamento, exportação e reimportação e proteção contra fórmulas. Sem dependência nova.
+- **Desempenho**: `scripts/benchmark.py`, tempos de referência em `docs/desempenho.md`
+  (150 mil registros em cerca de 9 s no fluxo completo) e teste com limite folgado.
+- `sales_records(..., issues=False)` devolve a base de vendas antes da inserção dos
+  problemas, usada como gabarito.
+
+### Alterado
+- Gráficos com números e datas no padrão brasileiro (vírgula decimal, ponto de milhar,
+  meses em português).
+- Rodapé do menu lateral sem o aviso "em desenvolvimento".
+- README reescrito para a versão 1.0, com galeria de telas.
+
 ## [0.8.0] — Exportação e relatório
 
 ### Adicionado

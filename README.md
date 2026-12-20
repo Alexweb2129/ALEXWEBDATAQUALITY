@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Alexweb2129/ALEXWEBDATAQUALITY/actions/workflows/ci.yml/badge.svg)](https://github.com/Alexweb2129/ALEXWEBDATAQUALITY/actions/workflows/ci.yml)
 ![Python 3.12 | 3.14](https://img.shields.io/badge/python-3.12%20%7C%203.14-blue)
-![Versão 0.8.0](https://img.shields.io/badge/vers%C3%A3o-0.8.0-FFC727)
+![Versão 1.0.0](https://img.shields.io/badge/vers%C3%A3o-1.0.0-FFC727)
 
 **Diagnóstico, exploração estatística e avaliação da qualidade de bases de dados
 tabulares, com atenção especial aos formatos brasileiros.**
@@ -15,11 +15,12 @@ de forma rastreável. É a etapa que vem **antes** de dashboards, análises de n
 modelos de Machine Learning, onde a maior parte dos erros nasce.
 
 Projeto de portfólio da [AlexWeb](https://alexweb.com.br/), desenvolvido em versões
-pequenas, cada uma testada e documentada.
+pequenas, cada uma testada e documentada. Primeira vez aqui? Veja o
+[manual de uso](docs/manual.md).
 
 ![Esquema da base: tipos, natureza estatística, conformidade e justificativas](docs/img/esquema.png)
 
-## O que já funciona
+## Funcionalidades
 
 **Importação (v0.1)**
 - CSV e Excel (.xlsx), com detecção automática de codificação (UTF-8, Windows-1252,
@@ -91,17 +92,32 @@ pequenas, cada uma testada e documentada.
   pronto para enviar ou salvar em PDF.
 - Histórico do tratamento em JSON, para registro e para reaplicar em outra base.
 
-| Importação | Dashboard |
+**Consolidação (v1.0)**
+- Página de Configurações com os parâmetros em uso, limites, privacidade e limpeza da
+  sessão; gráficos com números e datas no padrão brasileiro.
+- Manual de uso passo a passo e documentação de desempenho.
+
+## Telas
+
+| Data Quality | Tratamento |
 |---|---|
-| ![Importação com detecção de codificação, separador e valores ausentes](docs/img/importacao.png) | ![Visão geral do roteiro no Dashboard](docs/img/dashboard.png) |
+| ![Data Quality Score com as quatro dimensões e a lista de problemas](docs/img/qualidade.png) | ![Tratamento com pré-visualização da operação e DQS](docs/img/tratamento.png) |
+| **Correlações** | **Importação** |
+| ![Mapa de calor de Pearson e pares com maior associação](docs/img/correlacoes.png) | ![Importação com detecção de codificação, separador e valores ausentes](docs/img/importacao.png) |
 
-## O que vem a seguir
+## Como a qualidade do projeto é verificada
 
-| Versão | Conteúdo |
-|---|---|
-| v1.0 | Consolidação e refinamento |
-
-Detalhes e critérios de aceite em [`docs/roteiro.md`](docs/roteiro.md).
+- **Detecção comprovada:** em 20 bases sintéticas com problemas plantados (duplicados,
+  ausentes, variantes, espaços, datas, CPFs inválidos, negativos e extremos), as análises
+  automáticas encontram **840 de 840 (100%)**, acima do critério de 95%.
+- **Valores-ouro:** cada cálculo é conferido com um exemplo feito à mão (quarteto de
+  Anscombe, DQS, quartis no padrão do Excel…).
+- **Testes de propriedade:** centenas de bases aleatórias conferem invariantes, como
+  quartis ordenados, correlação simétrica, DQS entre 0 e 100, desfazer exato e
+  exportação que se reimporta igual.
+- **Desempenho:** 150 mil registros passam por todo o fluxo em cerca de 9 s
+  ([detalhes](docs/desempenho.md)).
+- Mais de 850 testes automatizados, executados no CI em Python 3.12 e 3.14.
 
 ## Princípios
 
@@ -116,13 +132,16 @@ Detalhes e critérios de aceite em [`docs/roteiro.md`](docs/roteiro.md).
 
 ## Tecnologias
 
-Python 3.12 e 3.14 · pandas · python-calamine · Streamlit · Pytest · Ruff · GitHub Actions
+Python 3.12 e 3.14 · pandas · Altair · python-calamine · openpyxl · Streamlit · Pytest · Ruff ·
+GitHub Actions
 
 ```
-src/alexweb_core/   núcleo analítico (importação, esquema; sem interface)
+src/alexweb_core/   núcleo analítico (importação, esquema, estatística, qualidade,
+                    tratamento, exportação; sem interface)
 app/                interface Streamlit (páginas em app/views/)
 tests/              testes automatizados e arquivos de teste sintéticos
-docs/               arquitetura, metodologia, roteiro e decisões registradas
+docs/               manual, arquitetura, metodologia, roteiro e decisões registradas
+scripts/            geração de arquivos de teste e medição de desempenho
 ```
 
 ## Executar localmente
@@ -149,6 +168,7 @@ ruff check . && ruff format --check .
 
 ## Documentação
 
+- [Manual de uso](docs/manual.md)
 - [Arquitetura](docs/arquitetura.md)
 - [Metodologia da importação](docs/metodologia/importacao.md)
 - [Metodologia do esquema](docs/metodologia/esquema.md)
@@ -159,6 +179,7 @@ ruff check . && ruff format --check .
 - [Metodologia de covariância e correlação](docs/metodologia/correlacao.md)
 - [Metodologia do tratamento de dados](docs/metodologia/tratamento.md)
 - [Metodologia da exportação e do relatório](docs/metodologia/exportacao.md)
+- [Desempenho](docs/desempenho.md)
 - [Roteiro, critérios de aceite e convenções de cálculo](docs/roteiro.md)
 - [Decisões registradas](docs/decisoes/)
 - [Histórico de versões](CHANGELOG.md)

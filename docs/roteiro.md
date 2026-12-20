@@ -70,11 +70,14 @@ relatório HTML e histórico em JSON.
 - Reimportar uma exportação reproduz os dados.
 - Textos iniciados por `=`, `+`, `-` ou `@` são neutralizados sem alterar números negativos.
 
-### v1.0 — Consolidação
+### v1.0 — Consolidação ✅
 Refinamento visual, bases de demonstração embutidas, manual, testes de propriedade e de
 desempenho, documentação final e publicação gratuita.
-- Pelo menos 95% dos problemas plantados nas bases sintéticas são detectados.
-- Aplicação publicada e acessível a partir do site da AlexWeb.
+- Pelo menos 95% dos problemas plantados nas bases sintéticas são detectados: 840 de 840
+  (100%) em 20 sementes (`tests/test_detection.py`; ver `metodologia/dqs.md`).
+- Aplicação publicada e acessível a partir do site da AlexWeb: publicada em
+  [alexweb-dataquality.streamlit.app](https://alexweb-dataquality.streamlit.app); o link
+  no site da AlexWeb é feito pelo responsável pelo projeto.
 
 ## Convenções de cálculo
 

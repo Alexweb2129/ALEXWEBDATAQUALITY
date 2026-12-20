@@ -31,6 +31,47 @@ MUTED = "#9CA0A8"
 GRID = "#2A2C31"
 CHART_HEIGHT = 260
 
+# Eixos e dicas dos gráficos no padrão brasileiro: vírgula decimal, ponto de milhar.
+PT_BR_LOCALE = {
+    "number": {"decimal": ",", "thousands": ".", "grouping": [3], "currency": ["R$ ", ""]},
+    "time": {
+        "dateTime": "%A, %e de %B de %Y. %X",
+        "date": "%d/%m/%Y",
+        "time": "%H:%M:%S",
+        "periods": ["AM", "PM"],
+        "days": ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"],
+        "shortDays": ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+        "months": [
+            "Janeiro",
+            "Fevereiro",
+            "Março",
+            "Abril",
+            "Maio",
+            "Junho",
+            "Julho",
+            "Agosto",
+            "Setembro",
+            "Outubro",
+            "Novembro",
+            "Dezembro",
+        ],
+        "shortMonths": [
+            "Jan",
+            "Fev",
+            "Mar",
+            "Abr",
+            "Mai",
+            "Jun",
+            "Jul",
+            "Ago",
+            "Set",
+            "Out",
+            "Nov",
+            "Dez",
+        ],
+    },
+}
+
 
 # --- Formatação ----------------------------------------------------------------------------
 
@@ -174,7 +215,7 @@ def frequency_frame(table: FrequencyTable, cumulative: bool) -> pd.DataFrame:
 def style_chart(chart: alt.Chart) -> alt.Chart:
     return (
         chart.properties(height=CHART_HEIGHT)
-        .configure(background="transparent")
+        .configure(background="transparent", locale=PT_BR_LOCALE)
         .configure_view(stroke=None)
         .configure_axis(
             labelColor=MUTED, titleColor=MUTED, gridColor=GRID, domainColor=GRID, tickColor=GRID

@@ -5,7 +5,7 @@ Formato ``alexweb-data-quality/tratamento``, versão 1::
     {
       "formato": "alexweb-data-quality/tratamento",
       "versao": 1,
-      "aplicativo": "0.8.0",
+      "aplicativo": "1.0.0",
       "base": "vendas.csv",
       "gerado_em": "2026-12-20T10:00:00",
       "operacoes": [

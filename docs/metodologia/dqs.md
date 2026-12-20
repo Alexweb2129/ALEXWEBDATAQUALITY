@@ -138,6 +138,28 @@ A avaliação encontra exatamente os problemas plantados na base de exemplo
 4 variantes de caixa no canal, 3 UFs com espaço extra, 2 datas em outro formato e
 1 data inexistente.
 
+## Taxa de detecção dos problemas plantados
+
+Critério de aceite da v1.0: pelo menos 95% dos problemas plantados nas bases sintéticas
+são detectados. `tests/test_detection.py` mede isso sem olhar o gabarito:
+
+1. Para cada semente, gera a base de vendas **limpa** e a **com problemas** (mesma semente)
+   e obtém, pela diferença entre as duas, a posição de cada problema plantado: 42 por base,
+   em dez tipos (ausentes, duplicados, variantes de caixa, espaços extras, datas em outro
+   formato ou inexistentes, CPFs inválidos, quantidade negativa e valores extremos).
+2. Roda apenas as análises automáticas da aplicação, com a configuração padrão: avaliação
+   de qualidade, valores não conformes com o tipo, as **regras sugeridas** pela própria
+   aplicação (CPF e não negativo) e o escore z robusto em `valor_total`.
+3. Um problema conta como detectado quando o registro e a coluna dele são apontados por
+   alguma dessas análises.
+
+| Sementes | Problemas plantados | Detectados | Taxa |
+|---|---:|---:|---:|
+| 1 a 20 | 840 | 840 | **100%** |
+
+O teste falha se a taxa ficar abaixo de 95% e confere, para a base padrão (semente 2024),
+que cada problema individual foi encontrado.
+
 ## Padrões de ausência
 
 Além da completude, a avaliação mostra as ausências por coluna e as **combinações de
@@ -149,6 +171,8 @@ pelos dados**: depende de como eles foram coletados.
 
 - Os três exemplos acima (valores-ouro).
 - Base perfeita → 100; base vazia → não calculável; base toda ausente → 0 com cobertura 1/4.
+- Testes de propriedade (`tests/test_properties.py`): em bases aleatórias, cada dimensão
+  e o DQS ficam entre 0 e 100 e as contagens nunca passam do total avaliado.
 - Propriedades: o DQS não muda ao reordenar os registros; regras idênticas não mudam a
   Validade; remover duplicatas exatas leva a Unicidade a 1; colunas opcionais saem da
   completude; pesos não positivos são recusados.

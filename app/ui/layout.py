@@ -58,7 +58,7 @@ def sidebar_footer() -> None:
         else:
             st.caption(":material/dataset: Nenhuma base carregada")
         python = f"{sys.version_info.major}.{sys.version_info.minor}"
-        st.caption(f"Versão {__version__} · Python {python} · em desenvolvimento")
+        st.caption(f"Versão {__version__} · Python {python}")
 
 
 def page_header(page: PageSpec) -> None:
