@@ -224,7 +224,12 @@ ROADMAP: tuple[Milestone, ...] = (
         "IQR, z-score, MAD, covariância, Pearson e Spearman.",
         True,
     ),
-    Milestone("v0.7", "Tratamento", "Operações rastreáveis, histórico, desfazer e reavaliação."),
+    Milestone(
+        "v0.7",
+        "Tratamento",
+        "Operações rastreáveis, histórico, desfazer e reavaliação.",
+        True,
+    ),
     Milestone("v0.8", "Exportação e relatório", "Exportação segura e relatório HTML."),
     Milestone("v1.0", "Consolidação", "Refinamento visual, documentação, desempenho e publicação."),
 )

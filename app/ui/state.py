@@ -4,6 +4,7 @@ A base importada fica apenas na memória da sessão do navegador. Nada é gravad
 disco e tudo é descartado quando a sessão termina.
 """
 
+from dataclasses import replace
 from datetime import date
 
 import streamlit as st
@@ -18,6 +19,7 @@ from alexweb_core.stats import (
     correlation_matrix,
     profile_column,
 )
+from alexweb_core.treatment import Operation, TreatmentResult, apply_operations, refresh_schema
 from alexweb_core.validation import Rule, RuleResult, evaluate_rules
 
 _DATASET_KEY = "dataset"
@@ -31,40 +33,65 @@ _RULES_KEY = "validation_rules"
 _RULE_RESULTS_KEY = "_rule_results_cache"
 _THRESHOLDS_KEY = "outlier_thresholds"
 _CORRELATION_KEY = "_correlation_cache"
+_OPERATIONS_KEY = "treatment_operations"
+_TREATMENT_KEY = "_treatment_cache"
+_ORIGINAL_QUALITY_KEY = "_original_quality_cache"
+_CACHES = (
+    _TYPED_KEY,
+    _PROFILES_KEY,
+    _QUALITY_KEY,
+    _RULE_RESULTS_KEY,
+    _CORRELATION_KEY,
+    _TREATMENT_KEY,
+    _ORIGINAL_QUALITY_KEY,
+)
 
 
-def get_dataset() -> ImportResult | None:
-    """Retorna a base ativa da sessão, se houver."""
+def get_original_dataset() -> ImportResult | None:
+    """Base como foi importada. Nunca é alterada pelo tratamento."""
     return st.session_state.get(_DATASET_KEY)
 
 
+def get_dataset() -> ImportResult | None:
+    """Base ativa: a original ou, quando há tratamento, o resultado das operações.
+
+    Todas as análises usam esta base.
+    """
+    original = get_original_dataset()
+    treatment = get_treatment()
+    if original is None or treatment is None:
+        return original
+    return st.session_state[_TREATMENT_KEY][1][1]
+
+
 def set_dataset(result: ImportResult) -> None:
-    """Define a base usada por todas as análises; o esquema anterior é descartado."""
+    """Define a base usada por todas as análises; esquema e tratamento são descartados."""
     st.session_state[_DATASET_KEY] = result
-    st.session_state.pop(_QUALITY_CONFIG_KEY, None)
-    st.session_state.pop(_RULES_KEY, None)
+    _forget_choices()
     _clear_schema()
 
 
 def clear_dataset() -> None:
     """Remove a base ativa da sessão."""
     st.session_state.pop(_DATASET_KEY, None)
-    st.session_state.pop(_QUALITY_CONFIG_KEY, None)
-    st.session_state.pop(_RULES_KEY, None)
+    _forget_choices()
     _clear_schema()
 
 
-def _clear_schema() -> None:
-    for key in (
-        _SCHEMA_KEY,
-        _TYPED_KEY,
-        _PROFILES_KEY,
-        _QUALITY_KEY,
-        _RULE_RESULTS_KEY,
-        _CORRELATION_KEY,
-    ):
+def _forget_choices() -> None:
+    for key in (_QUALITY_CONFIG_KEY, _RULES_KEY, _OPERATIONS_KEY):
+        st.session_state.pop(key, None)
+
+
+def _invalidate() -> None:
+    for key in _CACHES:
         st.session_state.pop(key, None)
     st.session_state[_SCHEMA_VERSION_KEY] = st.session_state.get(_SCHEMA_VERSION_KEY, 0) + 1
+
+
+def _clear_schema() -> None:
+    st.session_state.pop(_SCHEMA_KEY, None)
+    _invalidate()
 
 
 def preferred_number_format(dataset: ImportResult) -> NumberFormat:
@@ -76,25 +103,83 @@ def preferred_number_format(dataset: ImportResult) -> NumberFormat:
     return NumberFormat.INTL if dataset.file_format is FileFormat.XLSX else NumberFormat.BR
 
 
-def get_schema() -> DatasetSchema | None:
-    """Esquema da base ativa; na primeira consulta, ele é inferido automaticamente."""
-    dataset = get_dataset()
-    if dataset is None:
+def get_base_schema() -> DatasetSchema | None:
+    """Esquema escolhido para a base, com as contagens da base original.
+
+    Na primeira consulta, ele é inferido automaticamente a partir da base original.
+    """
+    original = get_original_dataset()
+    if original is None:
         return None
     if _SCHEMA_KEY not in st.session_state:
-        st.session_state[_SCHEMA_KEY] = infer_schema(dataset.data, preferred_number_format(dataset))
+        st.session_state[_SCHEMA_KEY] = infer_schema(
+            original.data, preferred_number_format(original)
+        )
     return st.session_state[_SCHEMA_KEY]
 
 
+def get_schema() -> DatasetSchema | None:
+    """Esquema da base ativa: o escolhido, com as contagens da base tratada se houver."""
+    base = get_base_schema()
+    if base is None or get_treatment() is None:
+        return base
+    return st.session_state[_TREATMENT_KEY][1][2]
+
+
 def set_schema(schema: DatasetSchema) -> None:
-    """Substitui o esquema da base ativa."""
+    """Substitui o esquema (as contagens são recalculadas para a base original)."""
+    original = get_original_dataset()
+    if original is not None and get_operations():
+        schema = refresh_schema(original.data, schema)
     st.session_state[_SCHEMA_KEY] = schema
-    st.session_state.pop(_TYPED_KEY, None)
-    st.session_state.pop(_PROFILES_KEY, None)
-    st.session_state.pop(_QUALITY_KEY, None)
-    st.session_state.pop(_RULE_RESULTS_KEY, None)
-    st.session_state.pop(_CORRELATION_KEY, None)
-    st.session_state[_SCHEMA_VERSION_KEY] = st.session_state.get(_SCHEMA_VERSION_KEY, 0) + 1
+    _invalidate()
+
+
+# --- Tratamento ----------------------------------------------------------------------------
+
+
+def get_operations() -> list[Operation]:
+    """Operações de tratamento confirmadas pelo usuário, na ordem de aplicação."""
+    return list(st.session_state.get(_OPERATIONS_KEY, ()))
+
+
+def set_operations(operations: list[Operation]) -> None:
+    """Substitui a lista de operações; todas as análises passam a usar o novo resultado."""
+    st.session_state[_OPERATIONS_KEY] = tuple(operations)
+    _invalidate()
+
+
+def get_treatment() -> TreatmentResult | None:
+    """Resultado do tratamento (``None`` sem operações), calculado uma vez por versão."""
+    original, base, operations = get_original_dataset(), get_base_schema(), get_operations()
+    if original is None or base is None or not operations:
+        return None
+    cached = st.session_state.get(_TREATMENT_KEY)
+    if cached is None or cached[0] != schema_version():
+        result = apply_operations(original.data, base, operations)
+        dataset = replace(original, data=result.data)
+        cached = (schema_version(), (result, dataset, refresh_schema(result.data, base)))
+        st.session_state[_TREATMENT_KEY] = cached
+    return cached[1][0]
+
+
+def get_original_quality() -> QualityReport | None:
+    """Avaliação da base original (com a mesma configuração e as mesmas regras), para a
+    comparação antes e depois."""
+    original, schema = get_original_dataset(), get_base_schema()
+    if original is None or schema is None:
+        return None
+    config, rules, today = get_quality_config(), get_rules(), date.today()
+    signature = (schema_version(), repr(config), repr(rules), today)
+    cached = st.session_state.get(_ORIGINAL_QUALITY_KEY)
+    if cached is None or cached[0] != signature:
+        typed = convert(original.data, schema)
+        results = evaluate_rules(rules, original.data, typed, schema, today) if rules else []
+        outcomes = tuple(r.outcome() for r in results if r.error is None)
+        report = assess_quality(original.data, schema, typed, config, outcomes)
+        cached = (signature, report)
+        st.session_state[_ORIGINAL_QUALITY_KEY] = cached
+    return cached[1]
 
 
 def reset_schema() -> None:

@@ -124,11 +124,12 @@ Duas lições do exemplo:
 
 1. A mediana usada na imputação incluiu o valor não conforme −30: **a ordem das
    operações importa** (corrigir os não conformes antes de imputar).
-2. O DQS subiu com a imputação, mas o dado **não ficou mais verdadeiro**. Por isso, a
-   partir da v0.7, o DQS da base tratada será sempre exibido com a quantidade de células
-   imputadas.
+2. O DQS subiu com a imputação, mas o dado **não ficou mais verdadeiro**. Por isso, o
+   DQS da base tratada é sempre exibido com a quantidade de células imputadas.
 
 Os três cálculos são testes automatizados (`tests/test_quality.py`), com tolerância 1e-9.
+O terceiro também é reproduzido com as operações de tratamento da v0.7
+(`tests/test_treatment.py`; ver `tratamento.md`).
 
 ## Base de vendas fictícias
 

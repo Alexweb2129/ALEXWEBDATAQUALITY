@@ -3,6 +3,23 @@
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o
 projeto adota o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.7.0] — Tratamento
+
+### Adicionado
+- Página **Tratamento de Dados**: nove operações (remover duplicados, remover registros
+  por condição, imputar ausentes, marcar não conformes como ausentes, remover espaços
+  extras, unificar variantes, padronizar caixa, substituir valor e padronizar datas),
+  com pré-visualização do efeito e confirmação explícita.
+- Histórico com o efeito de cada operação, desfazer a última operação e descartar todo
+  o tratamento. A base original nunca é alterada (decisão 0010).
+- Comparação antes e depois: registros, ausentes, células imputadas, DQS, dimensões e
+  medidas das variáveis quantitativas.
+- Todas as páginas passam a analisar a base tratada; o painel do DQS e o menu lateral
+  indicam a base tratada e as células imputadas.
+- Valores de imputação gravados no formato da coluna, com arredondamento explícito.
+- Metodologia em `docs/metodologia/tratamento.md`; o exemplo do DQS 91,5 é reproduzido
+  pelas operações.
+
 ## [0.6.0] — Outliers e correlação
 
 ### Adicionado

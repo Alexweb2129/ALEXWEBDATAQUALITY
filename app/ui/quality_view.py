@@ -9,6 +9,7 @@ import streamlit as st
 
 from alexweb_core.quality import DimensionScore, Finding, QualityReport, display_score
 from ui.dataset_view import fmt_int
+from ui.state import get_treatment
 from ui.stats_view import BAR_COLOR, CHART_HEIGHT, NOT_APPLICABLE, fmt_num, fmt_pct, style_chart
 
 METHODOLOGY_URL = (
@@ -61,6 +62,15 @@ def dqs_panel(report: QualityReport) -> None:
             f" · pesos {'personalizados' if custom else 'iguais'} · "
             f"metodologia v{report.methodology_version}"
         )
+        treatment = get_treatment()
+        if treatment is not None:
+            st.caption(
+                f":material/cleaning_services: Base tratada ({len(treatment.steps)} "
+                f"{'operação' if len(treatment.steps) == 1 else 'operações'}): "
+                f"{fmt_int(treatment.n_imputed)} células imputadas "
+                f"({fmt_pct(treatment.imputed_share)}). A imputação eleva a completude, mas "
+                "não torna o dado mais verdadeiro."
+            )
     for alert in report.alerts:
         where = f"**{alert.column}**: " if alert.column else ""
         st.warning(f"{alert.dimension} · {where}{alert.description}", icon=":material/warning:")

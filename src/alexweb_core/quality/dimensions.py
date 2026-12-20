@@ -181,6 +181,17 @@ def _minority(forms: pd.Series, groups: pd.Series) -> tuple[pd.Series, pd.Series
     return frame["forma"] != canonical, canonical
 
 
+def canonical_spelling(values: pd.Series) -> pd.Series:
+    """Grafia predominante de cada valor de texto, pelo mesmo critério da consistência.
+
+    Os valores são comparados sem acentos, caixa e espaços extras; cada um recebe a forma
+    (sem espaços extras) mais frequente do seu grupo, e no empate a que aparece primeiro.
+    """
+    values = values.dropna().astype(str)
+    spaced_out = values.map(lambda text: " ".join(text.split()))
+    return _minority(spaced_out, values.map(fold))[1]
+
+
 def _examples(
     column: str, check: str, values: pd.Series, mask: pd.Series, canonical: pd.Series
 ) -> pd.DataFrame:

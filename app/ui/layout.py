@@ -7,7 +7,7 @@ import streamlit as st
 
 from alexweb_core import __version__
 from ui.registry import ROADMAP, PageSpec
-from ui.state import get_dataset, is_schema_confirmed
+from ui.state import get_dataset, get_operations, is_schema_confirmed
 
 ASSETS_DIR = Path(__file__).resolve().parents[1] / "assets"
 
@@ -47,6 +47,10 @@ def sidebar_footer() -> None:
                 f":material/dataset: **{dataset.file_name}**  \n"
                 f"{rows} registros · {dataset.n_columns} colunas"
             )
+            operations = len(get_operations())
+            if operations:
+                plural = "operação" if operations == 1 else "operações"
+                st.caption(f":material/cleaning_services: Base tratada · {operations} {plural}")
             if is_schema_confirmed():
                 st.caption(":material/verified: Esquema confirmado")
             else:

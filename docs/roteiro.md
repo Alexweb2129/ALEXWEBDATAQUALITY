@@ -59,7 +59,7 @@ IQR, z-score, z-score robusto (MAD), covariância, Pearson, Spearman, heatmap e 
 - Resultados batem com valores de referência; avisos de n ≤ 10, IQR = 0 e MAD = 0 funcionam.
 - O n de cada par é exibido; o quarteto de Anscombe é reproduzido.
 
-### v0.7 — Tratamento
+### v0.7 — Tratamento ✅
 Operações confirmadas pelo usuário, histórico, desfazer, reavaliação e comparação antes/depois.
 - Desfazer volta exatamente ao estado anterior; a base original permanece intacta.
 - O antes/depois mostra estatísticas e DQS; células imputadas são contabilizadas.
@@ -95,5 +95,5 @@ desempenho, documentação final e publicação gratuita.
 | Datas | Dia primeiro (padrão brasileiro); datas ambíguas geram pergunta |
 
 Metodologias detalhadas ficam em `docs/metodologia/` (`importacao.md`, `esquema.md`,
-`estatistica.md`, `dqs.md`, `validacao.md`, `outliers.md` e `correlacao.md`).
+`estatistica.md`, `dqs.md`, `validacao.md`, `outliers.md`, `correlacao.md` e `tratamento.md`).
 A metodologia do Data Quality Score está em `docs/metodologia/dqs.md`.
