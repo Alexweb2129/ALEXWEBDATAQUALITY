@@ -64,7 +64,7 @@ Operações confirmadas pelo usuário, histórico, desfazer, reavaliação e com
 - Desfazer volta exatamente ao estado anterior; a base original permanece intacta.
 - O antes/depois mostra estatísticas e DQS; células imputadas são contabilizadas.
 
-### v0.8 — Exportação e relatório
+### v0.8 — Exportação e relatório ✅
 CSV e XLSX (formato brasileiro ou internacional), proteção contra injeção de fórmulas,
 relatório HTML e histórico em JSON.
 - Reimportar uma exportação reproduz os dados.
@@ -95,5 +95,5 @@ desempenho, documentação final e publicação gratuita.
 | Datas | Dia primeiro (padrão brasileiro); datas ambíguas geram pergunta |
 
 Metodologias detalhadas ficam em `docs/metodologia/` (`importacao.md`, `esquema.md`,
-`estatistica.md`, `dqs.md`, `validacao.md`, `outliers.md`, `correlacao.md` e `tratamento.md`).
+`estatistica.md`, `dqs.md`, `validacao.md`, `outliers.md`, `correlacao.md`, `tratamento.md` e `exportacao.md`).
 A metodologia do Data Quality Score está em `docs/metodologia/dqs.md`.

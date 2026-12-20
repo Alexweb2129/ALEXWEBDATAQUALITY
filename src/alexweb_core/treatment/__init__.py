@@ -31,10 +31,16 @@ from alexweb_core.treatment.operations import (
     parse_value,
     propose_imputation,
 )
+from alexweb_core.treatment.serialization import (
+    HistoryError,
+    operations_from_json,
+    operations_to_json,
+)
 
 __all__ = [
     "MAX_OPERATIONS",
     "CaseMode",
+    "HistoryError",
     "ChangeCase",
     "ImputationMethod",
     "ImputationProposal",
@@ -57,6 +63,8 @@ __all__ = [
     "compare_quality",
     "decimals_in",
     "format_number",
+    "operations_from_json",
+    "operations_to_json",
     "parse_value",
     "propose_imputation",
     "refresh_schema",

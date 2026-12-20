@@ -230,7 +230,12 @@ ROADMAP: tuple[Milestone, ...] = (
         "Operações rastreáveis, histórico, desfazer e reavaliação.",
         True,
     ),
-    Milestone("v0.8", "Exportação e relatório", "Exportação segura e relatório HTML."),
+    Milestone(
+        "v0.8",
+        "Exportação e relatório",
+        "Exportação segura e relatório HTML.",
+        True,
+    ),
     Milestone("v1.0", "Consolidação", "Refinamento visual, documentação, desempenho e publicação."),
 )
 

@@ -3,6 +3,25 @@
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o
 projeto adota o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.8.0] — Exportação e relatório
+
+### Adicionado
+- Página **Relatórios**: exportação da base tratada ou original em CSV brasileiro
+  (`;`, vírgula decimal, datas dd/mm/aaaa, UTF-8 com BOM), CSV internacional ou XLSX.
+  Reimportar o arquivo reproduz os dados (testado nos três formatos).
+- Proteção contra injeção de fórmulas: no CSV, apóstrofo nos textos iniciados por `=`,
+  `+`, `-`, `@`, tabulação ou retorno de carro, sem alterar números; no XLSX, textos
+  sempre gravados como texto.
+- Relatório de diagnóstico em HTML autocontido, com CSP, escape de todo texto e sem
+  recursos externos.
+- Histórico do tratamento em JSON (baixar em Relatórios, carregar em Tratamento de
+  Dados), com validação do arquivo.
+- Decisão 0011 e metodologia em `docs/metodologia/exportacao.md`.
+
+### Alterado
+- `openpyxl` passa a ser dependência de execução (gravação de XLSX), com aprovação do
+  responsável pelo projeto.
+
 ## [0.7.0] — Tratamento
 
 ### Adicionado

@@ -8,6 +8,7 @@ from alexweb_core.treatment import (
     MAX_OPERATIONS,
     CaseMode,
     ChangeCase,
+    HistoryError,
     ImputationMethod,
     MarkNonconformingMissing,
     RemoveDuplicates,
@@ -18,9 +19,11 @@ from alexweb_core.treatment import (
     TrimSpaces,
     UnifyVariants,
     apply_operation,
+    apply_operations,
     compare_numeric,
     compare_overview,
     compare_quality,
+    operations_from_json,
     propose_imputation,
 )
 from ui.dataset_view import fmt_int
@@ -43,6 +46,7 @@ from ui.state import (
 from ui.stats_view import NOT_APPLICABLE, fmt_num, fmt_pct, schema_notice
 
 MAX_DISTINCT_CHOICES = 100
+MAX_HISTORY_BYTES = 200 * 1024
 
 OPERATIONS = {
     "duplicados": "Remover registros duplicados",
@@ -320,6 +324,31 @@ with history_tab:
             "As operações são reaplicadas em ordem a partir da base original; a ordem importa "
             "(por exemplo, corrigir não conformes antes de imputar)."
         )
+    with st.expander("Carregar um histórico de tratamento (JSON)"):
+        st.caption(
+            "Reaplica as operações de um histórico baixado na página Relatórios, em ordem, "
+            "sobre a base original. O tratamento atual é substituído."
+        )
+        uploaded = st.file_uploader("Histórico", type=["json"], key="treat_history_upload")
+        if uploaded is not None:
+            if uploaded.size > MAX_HISTORY_BYTES:
+                st.error("O arquivo passa de 200 KB.", icon=":material/error:")
+            else:
+                try:
+                    loaded = operations_from_json(uploaded.getvalue().decode("utf-8"))
+                    preview = apply_operations(original.data, base, loaded)
+                except (HistoryError, ValueError, UnicodeDecodeError) as error:
+                    st.error(f"Não foi possível usar o histórico: {error}", icon=":material/error:")
+                else:
+                    removed = sum(s.rows_removed for s in preview.steps)
+                    changed = sum(s.cells_changed for s in preview.steps)
+                    st.caption(
+                        f"{len(loaded)} operações · {fmt_int(removed)} registros removidos · "
+                        f"{fmt_int(changed)} células alteradas nesta base."
+                    )
+                    if st.button("Aplicar o histórico do arquivo", type="primary"):
+                        set_operations(loaded)
+                        st.rerun()
 
 with compare_tab:
     if not operations:

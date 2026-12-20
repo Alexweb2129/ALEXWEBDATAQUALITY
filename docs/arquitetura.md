@@ -51,7 +51,7 @@ desenhados na interface com Altair, a partir de dados calculados no núcleo (dec
 | `quality` ✅ | Dimensões de qualidade, padrões de ausência e Data Quality Score | v0.4 |
 | `validation` ✅ | Catálogo declarativo de regras, motor, documentos brasileiros e sugestões | v0.5 |
 | `treatment` ✅ | Operações de tratamento, aplicação em ordem, efeito de cada passo e comparação antes/depois | v0.7 |
-| `export` · `reporting` | Exportação segura e relatório HTML | v0.8 |
+| `export` ✅ · `reporting` ✅ | Exportação CSV/XLSX com proteção contra injeção de fórmulas; relatório HTML autocontido | v0.8 |
 
 ## Princípios de projeto
 

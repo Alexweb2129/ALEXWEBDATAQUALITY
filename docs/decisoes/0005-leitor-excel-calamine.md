@@ -23,6 +23,7 @@ Ler arquivos .xlsx com o **python-calamine** (licença MIT), leitor escrito em R
 - Com isso, o `defusedxml` deixou de ser necessário e foi removido das dependências.
 
 ## Consequências
+- (Atualização, v0.8: o openpyxl voltou ao núcleo só para gravar XLSX; ver decisão 0011.)
 - O openpyxl sai das dependências do núcleo e fica só no ambiente de desenvolvimento, para
   gerar os arquivos de teste. Volta ao núcleo na v0.8, para gravar os arquivos exportados.
 - Benefício adicional: o calamine informa as células mescladas, e a importação passa a

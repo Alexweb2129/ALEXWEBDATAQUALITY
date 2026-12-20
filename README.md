@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Alexweb2129/ALEXWEBDATAQUALITY/actions/workflows/ci.yml/badge.svg)](https://github.com/Alexweb2129/ALEXWEBDATAQUALITY/actions/workflows/ci.yml)
 ![Python 3.12 | 3.14](https://img.shields.io/badge/python-3.12%20%7C%203.14-blue)
-![Versão 0.7.0](https://img.shields.io/badge/vers%C3%A3o-0.7.0-FFC727)
+![Versão 0.8.0](https://img.shields.io/badge/vers%C3%A3o-0.8.0-FFC727)
 
 **Diagnóstico, exploração estatística e avaliação da qualidade de bases de dados
 tabulares, com atenção especial aos formatos brasileiros.**
@@ -82,6 +82,15 @@ pequenas, cada uma testada e documentada.
 - A base original nunca é alterada: histórico, desfazer exato e comparação antes/depois
   de estatísticas e DQS, com as células imputadas sempre contadas.
 
+**Exportação e relatório (v0.8)**
+- Base tratada ou original em CSV brasileiro, CSV internacional ou Excel; reimportar o
+  arquivo reproduz os dados.
+- Proteção contra **injeção de fórmulas** (`=`, `+`, `-`, `@`) sem alterar números
+  negativos.
+- Relatório de diagnóstico em HTML autocontido (sem scripts nem recursos externos),
+  pronto para enviar ou salvar em PDF.
+- Histórico do tratamento em JSON, para registro e para reaplicar em outra base.
+
 | Importação | Dashboard |
 |---|---|
 | ![Importação com detecção de codificação, separador e valores ausentes](docs/img/importacao.png) | ![Visão geral do roteiro no Dashboard](docs/img/dashboard.png) |
@@ -90,7 +99,6 @@ pequenas, cada uma testada e documentada.
 
 | Versão | Conteúdo |
 |---|---|
-| v0.8 | Exportação segura e relatório HTML |
 | v1.0 | Consolidação e refinamento |
 
 Detalhes e critérios de aceite em [`docs/roteiro.md`](docs/roteiro.md).
@@ -150,6 +158,7 @@ ruff check . && ruff format --check .
 - [Metodologia dos potenciais valores atípicos](docs/metodologia/outliers.md)
 - [Metodologia de covariância e correlação](docs/metodologia/correlacao.md)
 - [Metodologia do tratamento de dados](docs/metodologia/tratamento.md)
+- [Metodologia da exportação e do relatório](docs/metodologia/exportacao.md)
 - [Roteiro, critérios de aceite e convenções de cálculo](docs/roteiro.md)
 - [Decisões registradas](docs/decisoes/)
 - [Histórico de versões](CHANGELOG.md)

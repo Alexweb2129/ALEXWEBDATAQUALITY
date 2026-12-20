@@ -36,7 +36,9 @@ _CORRELATION_KEY = "_correlation_cache"
 _OPERATIONS_KEY = "treatment_operations"
 _TREATMENT_KEY = "_treatment_cache"
 _ORIGINAL_QUALITY_KEY = "_original_quality_cache"
+_EXPORT_KEY = "_export_cache"
 _CACHES = (
+    _EXPORT_KEY,
     _TYPED_KEY,
     _PROFILES_KEY,
     _QUALITY_KEY,
@@ -304,3 +306,19 @@ def get_correlations(columns: tuple[str, ...]) -> CorrelationMatrix | None:
         cached = (signature, correlation_matrix(typed.data[list(columns)]))
         st.session_state[_CORRELATION_KEY] = cached
     return cached[1]
+
+
+def cached_export(key: tuple, build):
+    """Arquivo gerado uma vez por versão da base e por opções (``build`` sem argumentos)."""
+    signature = (schema_version(), key)
+    cache = st.session_state.setdefault(_EXPORT_KEY, {})
+    if signature not in cache:
+        if len(cache) >= 6:  # poucos arquivos guardados: a memória da sessão é limitada
+            cache.clear()
+        cache[signature] = build()
+    return cache[signature]
+
+
+def has_export(key: tuple) -> bool:
+    """Indica se o arquivo já foi gerado para a versão atual da base."""
+    return (schema_version(), key) in st.session_state.get(_EXPORT_KEY, {})
